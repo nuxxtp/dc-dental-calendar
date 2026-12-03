@@ -368,6 +368,7 @@ header{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);c
       <button id="tabGridBtn" onclick="switchTab('grid')" style="background:transparent;border:none;color:rgba(255,255,255,0.7);padding:7px 16px;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s">📸 IG Grid</button>
       <button id="tabPipelineBtn" onclick="openPipelinePage()" style="background:transparent;border:none;color:rgba(255,255,255,0.7);padding:7px 16px;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s">🎬 Process</button>
       <button id="tabDashBtn" onclick="switchTab('dashboard')" style="background:transparent;border:none;color:rgba(255,255,255,0.7);padding:7px 16px;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s">📊 Dashboard</button>
+      <button id="tabBookBtn" onclick="switchTab('book')" style="background:transparent;border:none;color:rgba(255,255,255,0.7);padding:7px 16px;font-family:'Sarabun',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s">🗓 จองวันถ่าย</button>
     </div>
     <button id="btnGlobalSearch" onclick="openGlobalSearch()" title="ค้นหาทั้งหมด (Ctrl+K)" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:white;border-radius:10px;padding:7px 12px;font-size:14px;cursor:pointer;transition:all 0.2s;flex-shrink:0;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">🔍</button>
     <button id="btnDayReport" onclick="window.open('report.html','_blank')" title="เขียน Report ประจำวัน" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:white;border-radius:10px;padding:7px 14px;font-family:'Sarabun',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;flex-shrink:0;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">📝 Report</button>
@@ -601,7 +602,65 @@ header{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);c
 .db-hint{font-size:11px;color:#9CA3AF;margin:-8px 0 12px;line-height:1.5;}
 @media(max-width:1000px){.dbx-top,.dbx-2{grid-template-columns:1fr;}}
 @media(max-width:760px){#dashboardSection{padding:0;}.dbx{border-radius:0;}.dbx-side{display:none;}.dbx-main{padding:16px 12px 80px;}.dbx-tiles{grid-template-columns:repeat(2,minmax(0,1fr));}.dbx-row{grid-template-columns:30px minmax(0,1fr) 70px;}}
+
+#bookSection{display:none;max-width:1100px;margin:0 auto;padding:20px 16px 80px;font-family:'Sarabun',sans-serif;}
+.bk-card{background:white;border-radius:18px;box-shadow:0 4px 20px rgba(17,24,39,0.06);padding:20px 22px;margin-bottom:16px;}
+.bk-h{font-family:'Prompt',sans-serif;font-size:18px;font-weight:700;color:#111827;margin:0 0 4px;}
+.bk-sub{font-size:13px;color:#6B7280;margin-bottom:14px;}
+.bk-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+.bk-doc{border:2px solid #EEF0F4;border-radius:16px;padding:18px 14px;text-align:center;cursor:pointer;transition:all .15s;background:#FAFBFC;}
+.bk-doc:hover{border-color:#C39BD3;transform:translateY(-2px);}
+.bk-doc.on{border-color:#8E44AD;background:#F5EEF8;}
+.bk-doc .em{font-size:34px;line-height:1.2;}
+.bk-doc b{display:block;font-size:15px;color:#111827;margin-top:6px;}
+.bk-doc span{font-size:11.5px;color:#9CA3AF;}
+.bk-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;}
+.bk-nav button{border:1px solid #E5E7EB;background:white;border-radius:10px;padding:6px 12px;cursor:pointer;font-family:inherit;font-size:14px;}
+.bk-nav .m{font-family:'Prompt',sans-serif;font-weight:700;font-size:16px;}
+.bk-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;}
+.bk-dh{text-align:center;font-size:12px;font-weight:700;color:#9CA3AF;padding:4px 0;}
+.bk-day{min-height:86px;border:1.5px solid #EEF0F4;border-radius:12px;padding:6px;cursor:pointer;background:white;transition:all .12s;display:flex;flex-direction:column;gap:3px;}
+.bk-day:hover{border-color:#8E44AD;background:#FBF7FD;}
+.bk-day.past,.bk-day.other{background:#F9FAFB;cursor:default;opacity:.55;}
+.bk-day.past:hover,.bk-day.other:hover{border-color:#EEF0F4;background:#F9FAFB;}
+.bk-day.today{border-color:#F59E0B;}
+.bk-day .n{font-size:13px;font-weight:700;color:#374151;}
+.bk-ev{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bk-ev.mine{background:#8E44AD;color:white;cursor:pointer;}
+.bk-ev.other{background:#F3F4F6;color:#6B7280;}
+.bk-list .it{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #F3F4F6;}
+.bk-list .it:last-child{border-bottom:none;}
+.bk-btn{border:none;border-radius:10px;padding:9px 16px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;}
+.bk-btn.pri{background:#8E44AD;color:white;}
+.bk-btn.ghost{background:#F3F4F6;color:#374151;}
+.bk-btn.red{background:#FDECEC;color:#C0392B;}
+#bkModal{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;}
+#bkModal .box{background:white;border-radius:18px;max-width:400px;width:100%;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25);}
+#bkModal label{display:block;font-size:13px;font-weight:700;color:#374151;margin:12px 0 6px;}
+#bkModal input,#bkModal textarea{width:100%;box-sizing:border-box;border:1.5px solid #E5E7EB;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;}
+#bkModal textarea{min-height:60px;font-size:13px;}
+@media(max-width:640px){.bk-day{min-height:58px;padding:4px;}.bk-ev{font-size:9px;padding:1px 3px;}.bk-card{padding:16px 12px;border-radius:14px;}}
 </style>
+<div id="bookSection">
+  <div class="bk-card">
+    <div class="bk-h">🗓 จองวันถ่ายคอนเทนต์</div>
+    <div class="bk-sub">① เลือกชื่อหมอ → ② กดวันที่สะดวกในปฏิทิน แล้วใส่เวลา · ทีมคอนเทนต์จะเห็นนัดทันที</div>
+    <div class="bk-docs" id="bkDocs"></div>
+  </div>
+  <div class="bk-card" id="bkCalCard" style="display:none">
+    <div class="bk-nav"><button onclick="bkMove(-1)">‹</button><span class="m" id="bkMonth"></span><button onclick="bkMove(1)">›</button></div>
+    <div class="bk-grid" id="bkGrid"></div>
+    <div class="db-legend" style="margin-top:10px;font-size:11.5px;color:#6B7280;display:flex;gap:14px;flex-wrap:wrap"><span><b style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#8E44AD;vertical-align:middle"></b> นัดของคุณ (กดเพื่อเลื่อน/ยกเลิก)</span><span><b style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#E5E7EB;vertical-align:middle"></b> หมอท่านอื่นจองไว้</span></div>
+  </div>
+  <div class="bk-card" id="bkMineCard" style="display:none"><div class="bk-h" style="font-size:15px">นัดของ <span id="bkMineName"></span></div><div class="bk-list" id="bkMine"></div></div>
+</div>
+<div id="bkModal" onclick="if(event.target===this)bkClose()"><div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:center"><div class="bk-h" id="bkMTitle" style="font-size:17px"></div><button onclick="bkClose()" style="border:none;background:none;font-size:22px;cursor:pointer;color:#999">×</button></div>
+  <label>วันที่</label><input type="date" id="bkDate">
+  <label>เวลาเริ่มถ่าย</label><input type="time" id="bkTime" value="10:00">
+  <label>หมายเหตุถึงทีม (ถ้ามี)</label><textarea id="bkNote" placeholder="เช่น ว่างถึงบ่ายสอง / ถ่ายที่สาขา..."></textarea>
+  <div style="display:flex;gap:8px;justify-content:space-between;margin-top:16px"><button class="bk-btn red" id="bkCancelBtn" onclick="bkCancel()">ยกเลิกนัดนี้</button><span style="flex:1"></span><button class="bk-btn ghost" onclick="bkClose()">ปิด</button><button class="bk-btn pri" id="bkSaveBtn" onclick="bkSave()">✅ จองวันนี้</button></div>
+</div></div>
 <div id="dashboardSection">
  <div class="dbx">
   <aside class="dbx-side">
@@ -2636,7 +2695,12 @@ async function switchTab(tab){
   const isGrid=tab==='grid';
   const isCalendar=tab==='calendar';
   const isDash=tab==='dashboard';
+  const isBook=tab==='book';
   document.getElementById('dashboardSection').style.display=isDash?'block':'none';
+  document.getElementById('bookSection').style.display=isBook?'block':'none';
+  document.getElementById('tabBookBtn').style.background=isBook?'rgba(255,255,255,0.25)':'transparent';
+  document.getElementById('tabBookBtn').style.color=isBook?'white':'rgba(255,255,255,0.7)';
+  document.getElementById('tabBookBtn').style.fontWeight=isBook?'700':'600';
   document.getElementById('tabDashBtn').style.background=isDash?'rgba(255,255,255,0.25)':'transparent';
   document.getElementById('tabDashBtn').style.color=isDash?'white':'rgba(255,255,255,0.7)';
   document.getElementById('tabDashBtn').style.fontWeight=isDash?'700':'600';
@@ -2652,6 +2716,7 @@ async function switchTab(tab){
   document.getElementById('tabGridBtn').style.color=isGrid?'white':'rgba(255,255,255,0.7)';
   document.getElementById('tabGridBtn').style.fontWeight=isGrid?'700':'600';
   if(isDash){ loadDashboard(false); return; }
+  if(isBook){ openBooking(); return; }
   if(isGrid){
     await loadGridSlots();
     mergeCollabToGrid();
@@ -4345,6 +4410,7 @@ function jumpToMonth(year,month){
 // PIPELINE — DATA & RENDER
 // =====================================================
 let pipelineItems=[];
+let shootBookings=(()=>{try{return JSON.parse(localStorage.getItem('dcBookings')||'[]');}catch(e){return [];}})();
 let plStageFilter='all';
 let plChFilter='all';
 let plSortMode='stage';
@@ -4393,6 +4459,7 @@ async function loadPipelineItems(){
     clearTimeout(plTimeout);
     const j=JSON.parse(await res.text());
     const data=j&&j.ok?j.rows:null;
+    if(j&&j.ok&&Array.isArray(j.bookings)){shootBookings=j.bookings;try{localStorage.setItem('dcBookings',JSON.stringify(shootBookings));}catch(e){}}
     if(Array.isArray(data)&&data.length>0){
       pipelineItems=data.map(r=>({
         id:String(r.id||''),
@@ -4851,6 +4918,7 @@ function openPipelinePage(){
   // wrap
   parts.push('<div class="wrap">');
   parts.push('<div id="plSummary" class="summary-grid"></div>');
+  parts.push('<div id="bookStrip" style="display:none;margin:0 0 12px;padding:10px 12px;background:#F5EEF8;border:1.5px solid #E8DAEF;border-radius:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;"></div>');
 
   // channel filter \u2014 \u0e2a\u0e23\u0e49\u0e32\u0e07\u0e08\u0e32\u0e01\u0e04\u0e48\u0e32 "\u0e0a\u0e48\u0e2d\u0e07\u0e2b\u0e25\u0e31\u0e01" \u0e17\u0e35\u0e48\u0e21\u0e35\u0e08\u0e23\u0e34\u0e07\u0e43\u0e19 Sheet (renderChPills)
   parts.push('<div class="filter-row" id="chPills"><span>\u0e0a\u0e48\u0e2d\u0e07:</span></div>');
@@ -4888,12 +4956,14 @@ function openPipelinePage(){
   parts.push('<div class="noti" id="noti"></div>');
   parts.push('<div class="bulk-bar" id="bulkBar"><span id="bulkCount" style="font-size:13px;font-weight:700;white-space:nowrap;flex-shrink:0;">เลือก 0 คลิป</span><select id="bulkStage" class="bulk-sel"><option value="">— เลือก Stage —</option></select><button class="btn-bulk-ok" onclick="doBulkSet()">✅ เปลี่ยน Stage</button><span style="width:1px;background:rgba(255,255,255,0.3);align-self:stretch;margin:0 4px;"></span><select id="bulkChannel" class="bulk-sel"><option value="">— เลือก ช่อง —</option></select><button class="btn-bulk-ok" onclick="doBulkSetChannel()">✏️ แก้ช่อง</button><button class="btn-bulk-x" onclick="clearSelection()">✕</button></div>');
 
+  parts.push("<div class=\"modal-overlay\" id=\"bpModal\"><div class=\"modal\" style=\"max-width:560px\"><div class=\"modal-header\"><h2 id=\"bpTitle\"></h2><button class=\"modal-close\" onclick=\"document.getElementById('bpModal').classList.remove('open')\">×</button></div><div class=\"modal-body\"><div id=\"bpInfo\" style=\"font-size:12px;color:#8E44AD;margin-bottom:8px\"></div><input type=\"text\" id=\"bpSearch\" placeholder=\"ค้นหาคลิป...\" oninput=\"renderBookPick()\" style=\"width:100%;box-sizing:border-box;border:1.5px solid #E5D5C8;border-radius:10px;padding:8px 12px;font-family:inherit;margin-bottom:8px\"><div id=\"bpList\" style=\"max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:4px\"></div><div class=\"modal-actions\"><button class=\"btn-cancel\" onclick=\"document.getElementById('bpModal').classList.remove('open')\">ยกเลิก</button><button class=\"btn-save\" onclick=\"saveBookPick()\">💾 บันทึกคลิปในนัดนี้</button></div></div></div></div>");
   // script — inject data as JSON, ไม่มี quote ซ้อน
   parts.push('<script>');
   parts.push('var GAS_URL='+JSON.stringify(GAS)+';');
   parts.push('var DRAFT_URL='+JSON.stringify(DRAFT_API_URL)+';');
   parts.push('var STAGES='+stagesData+';');
   parts.push('var CH_COLORS='+chData+';');
+  parts.push('var bookings=[],bpCur=null,bpSel={},bpOrig={};');
   parts.push('var items=[],categories=[],stF="all",chF="all",sortMode="stage",selectedIds=new Set(),currentFiltered=[];');
   // ── sync กับแท็บ Progress (DC platform) : ข้อมูลจริงอยู่ใน Sheet ชุดเดียว ──
   parts.push('var CACHE_KEY="dcProcess",POLL_MS=15000,pendingWrites=0,lastWriteAt=0,lastSig="",lastSyncAt=0,syncErr=false;');
@@ -4922,7 +4992,8 @@ function openPipelinePage(){
   parts.push('function applyServerData(j){');
   parts.push('  var rows=(j.rows||[]).map(normRow).filter(function(r){return r.id&&r.title;});');
   parts.push('  if(Array.isArray(j.categories)&&j.categories.length)categories=j.categories;');
-  parts.push('  var sig=JSON.stringify(rows);if(sig===lastSig)return false;');
+  parts.push('  if(Array.isArray(j.bookings))bookings=j.bookings;');
+  parts.push('  var sig=JSON.stringify(rows)+JSON.stringify(bookings);if(sig===lastSig)return false;');
   parts.push('  lastSig=sig;items=rows;');
   parts.push('  var ids={};items.forEach(function(it){ids[it.id]=1;});selectedIds.forEach(function(id){if(!ids[id])selectedIds.delete(id);});');
   parts.push('  saveCache();return true;');
@@ -4989,7 +5060,7 @@ function openPipelinePage(){
   parts.push('  bar.innerHTML=h;');
   parts.push('}');
   parts.push('function renderPL(){');
-  parts.push('  renderSummary();');
+  parts.push('  renderSummary();renderBookStrip();');
   parts.push('  var q=(document.getElementById("plSearch").value||"").toLowerCase();');
   parts.push('  var list=items.filter(function(it){');
   parts.push('    if(stF!=="all"&&it.stage!==stF)return false;');
@@ -5049,6 +5120,46 @@ function openPipelinePage(){
   parts.push('  var ca=document.getElementById("chkAll");');
   parts.push('  if(ca)ca.checked=list.length>0&&list.every(function(it){return selectedIds.has(it.id);});');
   parts.push('}');
+  parts.push("function sameMin(a,b){return a&&b&&Math.floor(a.getTime()/60000)===Math.floor(b.getTime()/60000);}");
+  parts.push("function bookClips(b){var d=parseShoot(b.at);return items.filter(function(it){return it.shootDoc===b.doctor&&sameMin(parseShoot(it.shootAt),d);});}");
+  parts.push("function renderBookStrip(){");
+  parts.push("  var box=document.getElementById(\"bookStrip\");if(!box)return;");
+  parts.push("  var t=new Date();t.setHours(0,0,0,0);");
+  parts.push("  var list=bookings.map(function(b){return{b:b,d:parseShoot(b.at)};}).filter(function(x){return x.d&&x.d>=t;}).sort(function(a,b){return a.d-b.d;});");
+  parts.push("  if(!list.length){box.style.display=\"none\";return;}");
+  parts.push("  box.style.display=\"flex\";");
+  parts.push("  box.innerHTML=\"<span style=\\\"font-size:12px;font-weight:700;color:#6C3483;margin-right:4px\\\">🗓 นัดที่หมอจองไว้ — กดเพื่อเลือกคลิป:</span>\"+list.map(function(x){var n=bookClips(x.b).length;");
+  parts.push("    return \"<button onclick=\\\"openBookPick('\"+esc(x.b.id)+\"')\\\" style=\\\"border:1.5px solid \"+(n?\"#C39BD3\":\"#F5B041\")+\";background:\"+(n?\"white\":\"#FEF5E7\")+\";color:\"+(n?\"#6C3483\":\"#9C640C\")+\";border-radius:20px;padding:4px 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer\\\">\"+esc(x.b.doctor)+\" · \"+esc(fmtShoot(x.b.at))+\" · \"+(n?n+\" คลิป\":\"ยังไม่เลือกคลิป\")+\"</button>\";}).join(\"\");");
+  parts.push("}");
+  parts.push("function openBookPick(id){");
+  parts.push("  bpCur=bookings.find(function(b){return String(b.id)===String(id);});if(!bpCur)return;");
+  parts.push("  bpSel={};bpOrig={};bookClips(bpCur).forEach(function(it){bpSel[it.id]=1;bpOrig[it.id]=1;});");
+  parts.push("  document.getElementById(\"bpTitle\").textContent=\"🎥 เลือกคลิปที่จะถ่าย · \"+bpCur.doctor;");
+  parts.push("  document.getElementById(\"bpInfo\").textContent=fmtShoot(bpCur.at)+(bpCur.note?\" · หมายเหตุจากหมอ: \"+bpCur.note:\"\");");
+  parts.push("  document.getElementById(\"bpSearch\").value=\"\";");
+  parts.push("  renderBookPick();document.getElementById(\"bpModal\").classList.add(\"open\");");
+  parts.push("}");
+  parts.push("function renderBookPick(){");
+  parts.push("  var q=(document.getElementById(\"bpSearch\").value||\"\").toLowerCase(),shotIdx=getStIdx(\"shooting\");");
+  parts.push("  var cand=items.filter(function(it){return bpSel[it.id]||getStIdx(it.stage)<=shotIdx;}).filter(function(it){return !q||it.title.toLowerCase().indexOf(q)>=0;});");
+  parts.push("  function rk(it){if(bpOrig[it.id])return 0;if(it.shootDoc===bpCur.doctor&&!it.shootAt)return 1;if(!it.shootAt)return 2;return 3;}");
+  parts.push("  cand.sort(function(a,b){return rk(a)-rk(b)||(parseInt(a.id,10)||0)-(parseInt(b.id,10)||0);});");
+  parts.push("  document.getElementById(\"bpList\").innerHTML=cand.map(function(it){var on=!!bpSel[it.id];var other=it.shootAt&&!bpOrig[it.id]?\"<span style=\\\"font-size:10.5px;color:#C0392B\\\"> · ตอนนี้นัด \"+esc(fmtShoot(it.shootAt))+(it.shootDoc?\" \"+esc(it.shootDoc):\"\")+\" (เลือกแล้วจะย้ายมานัดนี้)</span>\":it.shootDoc&&it.shootDoc!==bpCur.doctor?\"<span style=\\\"font-size:10.5px;color:#9CA3AF\\\"> · หมอ \"+esc(it.shootDoc)+\"</span>\":\"\";");
+  parts.push("    return \"<label style=\\\"display:flex;align-items:center;gap:10px;padding:8px 10px;border:1.5px solid \"+(on?\"#8E44AD\":\"#EEE\")+\";background:\"+(on?\"#F5EEF8\":\"white\")+\";border-radius:10px;cursor:pointer;font-size:13px\\\"><input type=\\\"checkbox\\\" \"+(on?\"checked\":\"\")+\" onchange=\\\"bpToggle('\"+esc(it.id)+\"',this.checked)\\\" style=\\\"width:18px;height:18px;accent-color:#8E44AD\\\"><span style=\\\"flex:1;min-width:0\\\">\"+esc(it.title)+other+\"</span><span style=\\\"font-size:11px;color:\"+getSt(it.stage).color+\";font-weight:700;white-space:nowrap\\\">\"+getSt(it.stage).icon+\" \"+getSt(it.stage).short+\"</span></label>\";}).join(\"\")||\"<div style=\\\"color:#9CA3AF;font-size:13px;padding:10px\\\">ไม่มีคลิปที่ยังไม่ถ่าย</div>\";");
+  parts.push("}");
+  parts.push("function bpToggle(id,on){if(on)bpSel[id]=1;else delete bpSel[id];renderBookPick();}");
+  parts.push("async function saveBookPick(){");
+  parts.push("  var at=toLocalInput(bpCur.at),posts=[];");
+  parts.push("  Object.keys(bpSel).forEach(function(id){if(!bpOrig[id])posts.push({id:id,shootAt:at,shootDoc:bpCur.doctor});});");
+  parts.push("  Object.keys(bpOrig).forEach(function(id){if(!bpSel[id])posts.push({id:id,shootAt:\"\"});});");
+  parts.push("  document.getElementById(\"bpModal\").classList.remove(\"open\");");
+  parts.push("  if(!posts.length)return;");
+  parts.push("  posts.forEach(function(p){var it=items.find(function(x){return x.id===p.id;});if(it){it.shootAt=p.shootAt;if(p.shootDoc)it.shootDoc=p.shootDoc;}});");
+  parts.push("  saveCache();renderPL();showNoti(\"💾 กำลังเขียนลง Sheet...\",\"#8B6F5E\");");
+  parts.push("  var d=await pushToSheet(posts);var ok=d&&d.results?d.results.filter(function(r){return r.ok;}).length:0;");
+  parts.push("  showNoti(ok===posts.length?\"✅ บันทึกคลิปในนัดแล้ว\":\"⚠️ สำเร็จ \"+ok+\"/\"+posts.length,ok===posts.length?\"#27AE60\":\"#E67E22\");");
+  parts.push("  refreshFromSheet(true);");
+  parts.push("}");
   parts.push('function quickSet(id,newStage,pillEl){');
   parts.push('  var it=items.find(function(p){return p.id===id;});');
   parts.push('  if(!it||it.stage===newStage)return;');
@@ -5335,7 +5446,7 @@ async function loadDashboard(force){
   renderDashboard();
   document.getElementById('dbUpdated').textContent='⏳ กำลังดึงข้อมูลล่าสุด...';
   const jobs=[
-    dbFetchJson(DRAFT_API_URL+'?t='+Date.now()).then(j=>{if(j&&j.ok){dbState.progress=j.rows;renderDashboard();}}),
+    dbFetchJson(DRAFT_API_URL+'?t='+Date.now()).then(j=>{if(j&&j.ok){dbState.progress=j.rows;if(Array.isArray(j.bookings))shootBookings=j.bookings;renderDashboard();}}),
     dbFetchJson(DRAFT_API_URL+'?action=meta&t='+Date.now()).then(j=>{if(j&&j.ok){dbState.meta.ads=j.ads||null;dbState.meta.organic=j.organic||null;renderDashboard();}}),
   ];
   if(force||Date.now()-dbState.calLoadedAt>5*60*1000){
@@ -6012,6 +6123,11 @@ function dbShootHtml(rows){
     const k=d.getTime()+'|'+(r.shootDoc||'');
     (groups[k]=groups[k]||{d,dd,doc:r.shootDoc||'',clips:[]}).clips.push(r);
   });
+  (Array.isArray(shootBookings)?shootBookings:[]).forEach(b=>{
+    const d=dbParseShoot(b.at);if(!d)return;const day=new Date(d);day.setHours(0,0,0,0);const dd=Math.round((day-today)/864e5);
+    if(dd<0||dd>14)return;const k=d.getTime()+'|'+(b.doctor||'');
+    if(!groups[k])groups[k]={d,dd,doc:b.doctor||'',clips:[]};
+  });
   const list=Object.values(groups).sort((a,b)=>a.d-b.d);
   const noAppt=rows.filter(r=>r.stage==='storyboard'&&!r.shootAt).length;
   const foot=noAppt?'<div class="db-hint" style="margin-top:8px">📝 ขั้นสตอรี่บอร์ดที่ยังไม่มีวันนัด '+noAppt+' คลิป</div>':'';
@@ -6021,7 +6137,7 @@ function dbShootHtml(rows){
     const when=g.d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})+time;
     const tag=g.dd<0?'<span style="color:#F0483E">เลยนัด '+(-g.dd)+' วัน · ยังไม่ติ๊กถ่ายทำ</span>':g.dd===0?'<span style="color:#E67E22">วันนี้</span>':g.dd===1?'<span style="color:#E67E22">พรุ่งนี้</span>':'<span style="color:#8E44AD">อีก '+g.dd+' วัน</span>';
     const clips=g.clips.map(r=>'#'+escHtml(r.id)+' '+escHtml(String(r.title||'').replace(/^\d+\s*/,''))).join(' · ');
-    return '<div class="it"><div class="av" style="background:'+(g.dd<0?'#FDECEC':'#F3E5F5')+'">'+(g.dd<0?'⚠️':'🎥')+'</div><div class="tx"><b title="'+clips+'">'+escHtml(g.doc||'ยังไม่ระบุหมอ')+' — '+g.clips.length+' คลิป</b><span>'+clips+'</span></div><div class="rk" style="font-size:11.5px;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap">'+when+'<small style="font-size:10.5px;font-weight:600">'+tag+'</small></div></div>';
+    return '<div class="it"><div class="av" style="background:'+(g.dd<0?'#FDECEC':'#F3E5F5')+'">'+(g.dd<0?'⚠️':'🎥')+'</div><div class="tx"><b title="'+clips+'">'+escHtml(g.doc||'ยังไม่ระบุหมอ')+' — '+(g.clips.length?g.clips.length+' คลิป':'<span style="color:#E67E22">หมอจองแล้ว ยังไม่เลือกคลิป</span>')+'</b><span>'+clips+'</span></div><div class="rk" style="font-size:11.5px;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap">'+when+'<small style="font-size:10.5px;font-weight:600">'+tag+'</small></div></div>';
   }).join('')+foot;
 }
 
@@ -6043,9 +6159,17 @@ function shootGroups(){
       g[k]={d,ds:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),dd:Math.round((day-today)/864e5),doc:it.shootDoc||'',clips:[]};}
     g[k].clips.push(it);
   });
+  (Array.isArray(shootBookings)?shootBookings:[]).forEach(b=>{
+    const d=parseShootDate(b.at);if(!d)return;
+    const k=d.getTime()+'|'+(b.doctor||'');
+    if(!g[k]){const day=new Date(d);day.setHours(0,0,0,0);
+      g[k]={d,ds:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),dd:Math.round((day-today)/864e5),doc:b.doctor||'',clips:[]};}
+    g[k].booking=b;
+  });
   return Object.values(g).map(x=>{
     const idx=x.clips.map(c=>PL_STAGES.findIndex(s=>s.key===c.stage));
-    x.done=idx.every(i=>i>shotIdx);                     // ทุกคลิปเลยขั้นถ่ายทำแล้ว
+    x.done=idx.length>0&&idx.every(i=>i>shotIdx);       // ทุกคลิปเลยขั้นถ่ายทำแล้ว
+    if(!idx.length&&x.dd<0)x.done=true;                  // นัดที่ผ่านไปแล้วและไม่มีคลิป
     x.late=x.dd<0&&x.clips.some(c=>c.stage==='storyboard'); // เลยนัดแต่ยังไม่ติ๊กถ่ายทำ
     x.soon=!x.done&&x.dd>=0&&x.dd<=2;
     x.time=x.d.getHours()||x.d.getMinutes()?pad(x.d.getHours())+':'+pad(x.d.getMinutes()):'';
@@ -6056,7 +6180,7 @@ function shootWhen(dd){return dd===0?'วันนี้':dd===1?'พรุ่�
 function createShootChip(g){
   const el=document.createElement('div');
   el.className='cal-shoot'+(g.done?' done':g.late?' late':g.soon?' soon':'');
-  el.textContent='🎥 '+(g.time?g.time+' ':'')+(g.doc||'นัดถ่าย')+' · '+g.clips.length+' คลิป';
+  el.textContent='🎥 '+(g.time?g.time+' ':'')+(g.doc||'นัดถ่าย')+' · '+(g.clips.length?g.clips.length+' คลิป':'ยังไม่เลือกคลิป');
   el.title='นัดถ่าย'+(g.doc?' '+g.doc:'')+(g.time?' '+g.time+' น.':'')+' ('+shootWhen(g.dd)+')\n'+g.clips.map(c=>c.title).join('\n');
   el.addEventListener('click',e=>{e.stopPropagation();openShootInfo(g.d.getTime(),g.doc);});
   return el;
@@ -6072,6 +6196,8 @@ function openShootInfo(t,doc){
     +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div style="font-size:17px;font-weight:800;color:#6C3483">🎥 นัดถ่าย '+escHtml(g.doc||'(ยังไม่ระบุหมอ)')+'</div>'
     +'<div style="font-size:13px;color:#555;margin-top:2px">'+escHtml(when)+' · <b style="color:'+(g.late?'#C0392B':g.soon?'#D35400':'#8E44AD')+'">'+escHtml(tag)+'</b></div></div>'
     +'<button onclick="document.getElementById(\'shootInfoOv\').remove()" style="border:none;background:none;font-size:22px;cursor:pointer;color:#999">×</button></div>'
+    +(g.booking?'<div style="margin-top:10px;font-size:12px;color:#6C3483;background:#F5EEF8;border-radius:10px;padding:8px 10px">🗓 หมอจองเอง'+(g.booking.note?' · '+escHtml(g.booking.note):'')+'</div>':'')
+    +(g.clips.length?'':'<div style="margin-top:12px;font-size:13px;color:#9CA3AF">ยังไม่ได้เลือกคลิปที่จะถ่ายในนัดนี้ — กดปุ่มด้านล่างแล้วเลือกที่แถบ "นัดที่หมอจองไว้"</div>')
     +'<div style="margin-top:14px;display:flex;flex-direction:column;gap:6px">'+g.clips.map(c=>{const s=stageOf(c.stage);
       return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid #EEE;border-radius:10px;font-size:13px"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escHtml(c.title)+'</span><span style="flex-shrink:0;background:'+s.bg+';color:'+s.color+';border-radius:12px;padding:2px 9px;font-size:11px;font-weight:700">'+s.icon+' '+s.label+'</span></div>';}).join('')+'</div>'
     +'<div style="margin-top:14px;text-align:right"><button onclick="document.getElementById(\'shootInfoOv\').remove();openPipelinePage()" style="border:none;background:#8E44AD;color:white;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;cursor:pointer">เปิดหน้า Process เพื่อแก้นัด</button></div></div>';
@@ -6083,10 +6209,95 @@ function renderShootAlert(){
   box.innerHTML=list.length?'<span class="fest-alert-title">🎥 นัดถ่ายหมอที่ใกล้มาถึง</span>'+list.map(g=>
     '<div class="fest-chip shoot-chip'+(g.late?' late':g.soon?' soon':'')+'" onclick="openShootInfo('+g.d.getTime()+',\''+escHtml(g.doc).replace(/'/g,"\\'")+'\')" title="คลิกดูคลิปที่จะถ่าย">'
     +'<b>'+escHtml(g.doc||'นัดถ่าย')+'</b><span>'+(g.late?'⚠️ ':'')+shootWhen(g.dd)+' ('+g.d.getDate()+' '+FEST_TH_MON[g.d.getMonth()]+(g.time?' '+g.time:'')+')</span>'
-    +'<span class="fc-count" style="background:'+(g.late?'var(--red)':g.soon?'#E67E22':'#8E44AD')+'">'+g.clips.length+' คลิป</span></div>').join(''):'';
+    +'<span class="fc-count" style="background:'+(g.late?'var(--red)':g.soon?'#E67E22':'#8E44AD')+'">'+(g.clips.length?g.clips.length+' คลิป':'ยังไม่เลือกคลิป')+'</span></div>').join(''):'';
 }
 // กลับมาที่แท็บ → ดึงวันนัดล่าสุดจาก Sheet
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&typeof loadPipelineItems==='function')loadPipelineItems();});
+
+// ================================================
+// จองวันถ่าย — หมอเลือกชื่อ → เลือกวันในปฏิทิน → ใส่เวลา (เก็บที่แท็บ "นัดถ่ายหมอ" ใน DC platform)
+// ================================================
+const SHOOT_DOCTORS=[{name:'dr.north',ch:'dr-north'},{name:'dr.daran',ch:'dr-daran'},{name:'dr.pearn',ch:'dr-pearn'}];
+let bkDoc=localStorage.getItem('dcBookDoctor')||'',bkY=new Date().getFullYear(),bkM=new Date().getMonth(),bkEditId='';
+const bkPad=n=>String(n).padStart(2,'0');
+const bkDs=d=>d.getFullYear()+'-'+bkPad(d.getMonth()+1)+'-'+bkPad(d.getDate());
+async function bkRefresh(){
+  try{const r=await fetch(DRAFT_API_URL+'?t='+Date.now(),{redirect:'follow'});const j=JSON.parse(await r.text());
+    if(j&&j.ok&&Array.isArray(j.bookings)){shootBookings=j.bookings;try{localStorage.setItem('dcBookings',JSON.stringify(shootBookings));}catch(e){}}}catch(e){console.warn('booking load',e);}
+  renderBooking();
+}
+function openBooking(){renderBooking();bkRefresh();}
+function bkPick(name){bkDoc=name;localStorage.setItem('dcBookDoctor',name);renderBooking();setTimeout(()=>{const c=document.getElementById('bkCalCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});},50);}
+function bkMove(n){bkM+=n;if(bkM<0){bkM=11;bkY--;}if(bkM>11){bkM=0;bkY++;}renderBooking();}
+function renderBooking(){
+  const docs=document.getElementById('bkDocs');if(!docs)return;
+  docs.innerHTML=SHOOT_DOCTORS.map(d=>{const m=CHANNEL_META[d.ch]||{};const n=shootBookings.filter(b=>b.doctor===d.name&&parseShootDate(b.at)>=new Date(new Date().setHours(0,0,0,0))).length;
+    return '<div class="bk-doc'+(bkDoc===d.name?' on':'')+'" onclick="bkPick(\''+d.name+'\')"><div class="em">'+(m.emoji||'👩‍⚕️')+'</div><b>'+escHtml(d.name)+'</b><span>'+(n?'จองไว้ '+n+' นัด':'ยังไม่มีนัด')+'</span></div>';}).join('');
+  const on=!!bkDoc;
+  document.getElementById('bkCalCard').style.display=on?'block':'none';
+  document.getElementById('bkMineCard').style.display=on?'block':'none';
+  if(!on)return;
+  document.getElementById('bkMonth').textContent=MONTHS[bkM]+' '+(bkY+543);
+  const today=new Date();today.setHours(0,0,0,0);
+  const first=new Date(bkY,bkM,1);let dow=first.getDay();dow=dow===0?6:dow-1;
+  const dim=new Date(bkY,bkM+1,0).getDate();const total=Math.ceil((dow+dim)/7)*7;
+  const byDay={};shootBookings.forEach(b=>{const d=parseShootDate(b.at);if(!d)return;(byDay[bkDs(d)]=byDay[bkDs(d)]||[]).push({b,d});});
+  let h=['จ','อ','พ','พฤ','ศ','ส','อา'].map(x=>'<div class="bk-dh">'+x+'</div>').join('');
+  for(let i=0;i<total;i++){
+    const d=new Date(bkY,bkM,i-dow+1);const other=d.getMonth()!==bkM;const past=d<today;const ds=bkDs(d);
+    const evs=(byDay[ds]||[]).sort((a,b)=>a.d-b.d).map(x=>{const t=bkPad(x.d.getHours())+':'+bkPad(x.d.getMinutes());const mine=x.b.doctor===bkDoc;
+      return '<div class="bk-ev '+(mine?'mine':'other')+'" '+(mine?'onclick="event.stopPropagation();bkOpen(\''+ds+'\',\''+escHtml(x.b.id)+'\')"':'')+' title="'+escHtml(x.b.doctor+' '+t+(x.b.note?' · '+x.b.note:''))+'">'+t+' '+(mine?'ถ่าย':escHtml(x.b.doctor))+'</div>';}).join('');
+    h+='<div class="bk-day'+(other?' other':past?' past':'')+(d.getTime()===today.getTime()?' today':'')+'" '+(other||past?'':'onclick="bkOpen(\''+ds+'\')"')+'><span class="n">'+d.getDate()+'</span>'+evs+'</div>';
+  }
+  document.getElementById('bkGrid').innerHTML=h;
+  document.getElementById('bkMineName').textContent=bkDoc;
+  const mine=shootBookings.filter(b=>b.doctor===bkDoc).map(b=>({b,d:parseShootDate(b.at)})).filter(x=>x.d&&x.d>=today).sort((a,b)=>a.d-b.d);
+  document.getElementById('bkMine').innerHTML=mine.length?mine.map(x=>{
+    const n=pipelineItems.filter(c=>c.shootDoc===x.b.doctor&&parseShootDate(c.shootAt)&&parseShootDate(c.shootAt).getTime()===x.d.getTime()).length;
+    return '<div class="it"><div style="font-size:22px">🎥</div><div style="flex:1;min-width:0"><b style="font-size:14px">'+x.d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long'})+' · '+bkPad(x.d.getHours())+':'+bkPad(x.d.getMinutes())+' น.</b><div style="font-size:12px;color:#9CA3AF">'+(n?'ทีมเตรียมไว้ '+n+' คลิป':'ทีมกำลังเลือกคลิป')+(x.b.note?' · '+escHtml(x.b.note):'')+'</div></div><button class="bk-btn ghost" onclick="bkOpen(\''+bkDs(x.d)+'\',\''+escHtml(x.b.id)+'\')">เลื่อน / ยกเลิก</button></div>';}).join(''):'<div style="font-size:13px;color:#9CA3AF;padding:6px 0">ยังไม่มีนัด — กดวันที่สะดวกในปฏิทินด้านบนได้เลย</div>';
+}
+function bkOpen(ds,id){
+  bkEditId=id||'';
+  const b=id?shootBookings.find(x=>String(x.id)===String(id)):null;const d=b?parseShootDate(b.at):null;
+  document.getElementById('bkMTitle').textContent=b?'เลื่อนนัดถ่าย · '+bkDoc:'จองวันถ่าย · '+bkDoc;
+  document.getElementById('bkDate').value=ds;
+  document.getElementById('bkTime').value=d?bkPad(d.getHours())+':'+bkPad(d.getMinutes()):'10:00';
+  document.getElementById('bkNote').value=b?b.note||'':'';
+  document.getElementById('bkCancelBtn').style.visibility=b?'visible':'hidden';
+  document.getElementById('bkSaveBtn').textContent=b?'💾 บันทึกการเลื่อน':'✅ จองวันนี้';
+  document.getElementById('bkModal').style.display='flex';
+}
+function bkClose(){document.getElementById('bkModal').style.display='none';}
+async function bkPost(body){
+  const r=await fetch(DRAFT_API_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});
+  return JSON.parse(await r.text());
+}
+function bkAfter(d){
+  if(Array.isArray(d.bookings)){shootBookings=d.bookings;try{localStorage.setItem('dcBookings',JSON.stringify(shootBookings));}catch(e){}}
+  renderBooking();try{renderCal();renderShootAlert();}catch(e){}
+  loadPipelineItems().then(renderBooking);
+}
+async function bkSave(){
+  const date=document.getElementById('bkDate').value,time=document.getElementById('bkTime').value||'10:00';
+  if(!date){showNoti('⚠️ เลือกวันที่ก่อน','#E67E22');return;}
+  if(new Date(date+'T'+time)<new Date()){showNoti('⚠️ เลือกเวลาที่ยังไม่ผ่านไป','#E67E22');return;}
+  const btn=document.getElementById('bkSaveBtn');btn.disabled=true;
+  try{
+    const d=await bkPost({action:'bookShoot',id:bkEditId||undefined,doctor:bkDoc,at:date+'T'+time,note:document.getElementById('bkNote').value.trim()});
+    if(!d||!d.ok)throw new Error(d&&d.error||'บันทึกไม่สำเร็จ');
+    bkClose();showNoti(bkEditId?'✅ เลื่อนนัดแล้ว'+(d.movedClips?' (ย้ายคลิป '+d.movedClips+' คลิปตาม)':''):'✅ จองแล้ว — ทีมจะเห็นในปฏิทินทันที','#27AE60');bkAfter(d);
+  }catch(e){showNoti('⚠️ '+e.message,'#E67E22');}
+  btn.disabled=false;
+}
+async function bkCancel(){
+  if(!bkEditId)return;
+  if(!confirm('ยกเลิกนัดนี้ใช่ไหม? คลิปที่ทีมเลือกไว้ในนัดนี้จะกลับไปเป็น "ยังไม่มีวันนัด"'))return;
+  try{
+    const d=await bkPost({action:'cancelShoot',id:bkEditId});
+    if(!d||!d.ok)throw new Error(d&&d.error||'ยกเลิกไม่สำเร็จ');
+    bkClose();showNoti('🗑 ยกเลิกนัดแล้ว','#8B6F5E');bkAfter(d);
+  }catch(e){showNoti('⚠️ '+e.message,'#E67E22');}
+}
 // ===== GLOBAL SEARCH =====
 // ================================================
 // GLOBAL SEARCH — Ctrl+K spotlight search

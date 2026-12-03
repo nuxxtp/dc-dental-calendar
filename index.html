@@ -20,7 +20,7 @@ header{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);c
   padding:16px 28px;display:flex;align-items:center;justify-content:space-between;
   box-shadow:0 4px 20px rgba(13,63,110,0.25);position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:10px;}
 .header-left-group{display:flex;align-items:center;gap:10px;flex-shrink:0;}
-.header-right{display:flex;align-items:center;gap:10px;}
+.header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;min-width:0;}
 .month-nav{display:flex;align-items:center;gap:6px;}
 .month-nav button{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);
   color:white;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:17px;transition:background 0.2s;}
@@ -639,10 +639,14 @@ header{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);c
 #bkModal label{display:block;font-size:13px;font-weight:700;color:#374151;margin:12px 0 6px;}
 #bkModal input,#bkModal textarea{width:100%;box-sizing:border-box;border:1.5px solid #E5E7EB;border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;}
 #bkModal textarea{min-height:60px;font-size:13px;}
+/* แถบแท็บ: ไม่ให้ปุ่มบีบจนชื่อทับกัน — ถ้าที่ไม่พอให้ปัดซ้าย-ขวาได้ (ทุกขนาดจอ) */
+#tabSwitcher{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+#tabSwitcher::-webkit-scrollbar{display:none;}
+#tabSwitcher button{white-space:nowrap;flex-shrink:0;}
+@media(max-width:1100px){#tabSwitcher button{padding:7px 11px !important;font-size:12.5px !important;}}
 @media(max-width:640px){
-  #tabSwitcher{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
-  #tabSwitcher::-webkit-scrollbar{display:none;}
-  #tabSwitcher button{white-space:nowrap;flex-shrink:0;padding:8px 12px !important;}
+  #tabSwitcher{width:100%;}
+  #tabSwitcher button{padding:8px 12px !important;}
   #bookSection{padding:12px 10px 90px;}
   .bk-card{padding:16px 12px;border-radius:14px;margin-bottom:12px;}
   .bk-h{font-size:16px;}

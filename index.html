@@ -547,7 +547,7 @@ header{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);c
 .dbx-act .m{font-size:9px;color:#9CA3AF;white-space:nowrap;}
 /* horizontal progress rows */
 .dbx-rows{display:flex;flex-direction:column;gap:14px;}
-.dbx-row{display:grid;grid-template-columns:34px minmax(0,1fr) 92px;gap:12px;align-items:center;}
+.dbx-row{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(92px,auto);gap:12px;align-items:center;}
 .dbx-row .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;background:#F3F4F6;}
 .dbx-row .nm{font-size:12px;font-weight:600;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px;}
 .dbx-row .tk{height:6px;border-radius:3px;position:relative;overflow:hidden;}
@@ -608,6 +608,7 @@ header{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);c
     <div class="dbx-brand">DC <span>Content</span></div>
     <nav class="dbx-nav" id="dbxNav">
       <a class="on" data-go="dbs-top">📈 ภาพรวม</a>
+      <a data-go="dbs-month">📆 รายเดือน</a>
       <a data-go="dbs-work">🎬 งานค้าง</a>
       <a data-go="dbs-plan">📅 แพลนการลง</a>
       <a data-go="dbs-ads">📣 Meta Ads</a>
@@ -634,12 +635,24 @@ header{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);c
     </div>
     <div class="dbx-card dbx-1"><h3>💡 สิ่งที่ควรทำต่อ <small>สรุปอัตโนมัติจาก Progress · ปฏิทิน · Meta</small></h3><ul class="dbx-ins" id="dbInsights"></ul></div>
 
+    <div class="dbx-card dbx-1 dbx-sec" id="dbs-month">
+      <h3><span style="font-size:15px;color:#111827;font-family:'Prompt',sans-serif">📆 Monthly Content Performance</span><select class="dbx-sel" id="dbMonthSel" style="width:auto;padding:8px 32px 8px 12px;background-color:#F7F8FA" onchange="dbMonthSel=this.value;renderDashboard()"></select></h3>
+      <div class="dbx-tiles" id="dbMTiles" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+      <div class="dbx-2">
+        <div><h3>① คอนเทนต์ที่คิดเดือนนี้ — ตอนนี้ถึงขั้นไหน</h3><div id="dbMIdeas"></div></div>
+        <div><h3>② ลงจริงเทียบแผน — แยกช่อง <small>ลงจริงจาก Meta · แผนจากปฏิทิน</small></h3><div id="dbMPlan"></div></div>
+      </div>
+      <div class="dbx-1"><h3><span>③ Top 5 คอนเทนต์ที่ทำผลงานดีที่สุด</span><select class="dbx-sel" id="dbTopBySel" style="width:auto;padding:7px 32px 7px 12px;background-color:#F7F8FA;font-size:12px" onchange="dbTopBy=this.value;renderDashboard()"></select></h3><div id="dbMTop"></div></div>
+      <div class="dbx-1"><h3>④ วิเคราะห์ Reach · Engagement · Share · Save</h3><div id="dbMAnalysis"></div></div>
+    </div>
+
     <div class="dbx-2 dbx-sec" id="dbs-work">
       <div class="dbx-card"><h3>งานค้างแต่ละขั้น <small>ไม่นับ complete / ฆ่า / ยกเลิก</small></h3><div id="dbStages"></div></div>
       <div class="dbx-card"><h3>ช่องหลัก — ทำเสร็จแล้ว <small>complete ÷ ทั้งหมด</small></h3><div id="dbCats"></div></div>
     </div>
     <div class="dbx-card dbx-1"><h3><span>✅ น่าจะลงแล้ว แต่ยังไม่ติ๊ก complete</span><button class="db-btn pri" id="dbTickAllBtn" style="display:none" onclick="dbTickAllForgot()">ติ๊กทั้งหมด</button></h3>
       <div class="db-hint">คลิปที่มีโพสต์ในปฏิทินเลยวันลงแล้ว (จับคู่จากเลข id หน้าชื่อโพสต์) แต่ใน Progress ยังไม่ complete — กดแล้วไปติ๊กใน Sheet ให้</div><div class="db-scroll" id="dbForgot"></div></div>
+    <div class="dbx-card dbx-1"><h3>🎥 นัดถ่ายหมอ <small>14 วันข้างหน้า + นัดที่เลยแล้วแต่ยังไม่ติ๊กถ่ายทำ · แก้วันนัดได้ที่หน้า Process หรือคอลัมน์ "วันนัดถ่าย" ใน Sheet</small></h3><div class="dbx-lb" id="dbShoots"></div></div>
     <div class="dbx-card dbx-1"><h3>📋 รายการงานค้าง <small>ขั้นที่ใกล้เสร็จก่อน แล้วตาม id</small></h3><div class="db-scroll" id="dbPending"></div></div>
 
     <div class="dbx-card dbx-1 dbx-sec" id="dbs-plan"><h3>📅 แพลนการลง 14 วันข้างหน้า <small>ชี้ที่ช่องเพื่อดูชื่อโพสต์</small></h3><div class="db-scroll" id="dbPlan"></div>
@@ -654,8 +667,8 @@ header{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);c
         <div class="db-hint" style="margin:8px 0 0">Export ระดับ Ad · ควรมี ชื่อโฆษณา, จำนวนเงินที่ใช้จ่าย, อิมเพรสชัน, การเข้าถึง, การเริ่มการสนทนาทางข้อความ · ชื่อแอดลงท้าย _TOF/_MOF/_BOF/_RT จะแยก funnel ให้</div></div>
       <div id="dbAds"></div></div>
     <div class="dbx-card dbx-1 dbx-sec" id="dbs-org"><h3>📱 โพสต์ปกติ (Organic) <small id="dbOrgInfo"></small></h3>
-      <div class="db-up" data-kind="organic">ลากไฟล์ CSV จาก Meta Business Suite มาวาง หรือ <label class="db-btn">เลือกไฟล์<input type="file" accept=".csv,text/csv" multiple style="display:none" onchange="uploadMetaFiles('organic',this.files);this.value='';"></label>
-        <div class="db-hint" style="margin:8px 0 0">Insights → Content → Export (CSV) · เลือกหลายไฟล์พร้อมกันได้ (FB + IG)</div></div>
+      <div class="db-up" data-kind="organic">ลากไฟล์ CSV จาก Meta Business Suite มาวาง หรือ <label class="db-btn">เลือกไฟล์<input type="file" accept=".csv,text/csv" multiple style="display:none" onchange="uploadMetaFiles('organic',this.files);this.value='';"></label> <button class="db-btn" style="margin-left:4px" onclick="dbClearOrganic()">🗑 ล้างข้อมูล</button> <button class="db-btn pri" id="dbSyncMetaBtn" style="margin-left:4px" onclick="dbSyncMeta()">🔄 ดึงจาก Meta ตอนนี้</button>
+        <div class="db-hint" style="margin:8px 0 0">Insights → Content → Export (CSV) · เลือกหลายไฟล์พร้อมกันได้ (FB + IG) · <b>อัปโหลดใหม่จะสะสมต่อจากของเดิม</b> (โพสต์ซ้ำจะอัปเดตเป็นตัวเลขล่าสุด)</div></div>
       <div id="dbOrg"></div></div>
   </main>
  </div>
@@ -837,6 +850,7 @@ header{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue) 100%);c
 
 <div class="calendar-wrap">
   <div id="festAlert" class="fest-alert"></div>
+  <div id="shootAlert" class="fest-alert"></div>
   <div class="day-headers">
     <div class="day-header">จันทร์</div><div class="day-header">อังคาร</div><div class="day-header">พุธ</div>
     <div class="day-header">พฤหัส</div><div class="day-header">ศุกร์</div>
@@ -2110,6 +2124,7 @@ function render(){
   renderCal();
   renderUnscheduled();
   if(typeof renderFestivalAlert==='function')renderFestivalAlert();
+  if(typeof renderShootAlert==='function')renderShootAlert();
   // ซิงก์วันโพสต์ลง grid แล้วเขียนขึ้นชีต — ทำได้เฉพาะตอนถือข้อมูลสดจาก Sheets อยู่
   // ถ้าทำตอน paint จาก cache จะเสี่ยงเอาวันที่เก่าไปทับของใหม่บนชีต
   if(!_skipGridSyncWrite){
@@ -2179,6 +2194,8 @@ function renderCal(){
     top.innerHTML=`<span class="day-num-text" style="color:${isWeekend&&!isMobile?'var(--red)':''}">${dayLabel}${date.getDate()}</span>${fest?(isMobile?`<span class="festival-dot" title="${fest}" onclick="event.stopPropagation();openFestival('${ds}')"></span>`:`<span class="festival-badge" title="${fest} — คลิกดูไอเดีย" onclick="event.stopPropagation();openFestival('${ds}')">${fest}</span>`):''}
       <button class="day-add-btn" onclick="openAdd('${ds}')">＋</button>`;
     cell.appendChild(top);
+    const dayShoots=shootGroups().filter(g=>g.ds===ds);
+    dayShoots.forEach(g=>cell.appendChild(createShootChip(g)));
     const dayPosts=applyFilter(posts.filter(p=>p.date===ds));
     const showLimit=isMobile?10:2;
     dayPosts.slice(0,showLimit).forEach(p=>{cell.appendChild(createCard(p));});
@@ -2193,7 +2210,7 @@ function renderCal(){
       });
       cell.appendChild(more);
     }
-    if(dayPosts.length===0&&!other){
+    if(dayPosts.length===0&&!other&&!dayShoots.length){
       if(isMobile){
         cell.style.minHeight='44px';cell.style.borderStyle='dashed';
         cell.style.borderColor='#E0E8F0';cell.style.background='rgba(255,255,255,0.6)';
@@ -4386,10 +4403,13 @@ async function loadPipelineItems(){
         note:String(r.note||''),
         deadline:String(r.deadline||''),
         updatedAt:String(r.updatedAt||''),
+        shootAt:String(r.shootAt||''),
+        shootDoc:String(r.shootDoc||''),
       })).filter(r=>r.id&&r.title);
       try{ localStorage.setItem('dcPipeline',JSON.stringify(pipelineItems)); }catch(e){}
     }
   }catch(e){ console.warn('Pipeline load error:',e); }
+  try{ if(document.getElementById('calGrid')){ renderCal(); renderShootAlert(); } }catch(e){}
 }
 
 async function savePipelineToSheet(item){
@@ -4857,6 +4877,7 @@ function openPipelinePage(){
   parts.push('<input type="hidden" id="plEId">');
   parts.push('<div class="form-row"><label>\u0e0a\u0e37\u0e48\u0e2d\u0e04\u0e25\u0e34\u0e1b *</label><input type="text" id="plTit" placeholder="\u0e40\u0e0a\u0e48\u0e19 171 \u0e23\u0e32\u0e01\u0e1f\u0e31\u0e19\u0e40\u0e17\u0e35\u0e22\u0e21"></div>');
   parts.push('<div class="form-row"><label>\u0e0a\u0e48\u0e2d\u0e07\u0e2b\u0e25\u0e31\u0e01</label><select id="plCh"></select></div>');
+  parts.push("<div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;\"><div class=\"form-row\"><label>📅 วันนัดถ่าย</label><input type=\"datetime-local\" id=\"plShoot\"></div><div class=\"form-row\"><label>👩‍⚕️ หมอที่ถ่าย</label><input type=\"text\" id=\"plDoc\" list=\"plDocList\" placeholder=\"เลือกหรือพิมพ์ชื่อ\"><datalist id=\"plDocList\"></datalist></div></div>");
   parts.push('<div class="form-row" id="plAddedRow" style="display:none"><label>\u0e27\u0e31\u0e19\u0e17\u0e35\u0e48/\u0e40\u0e27\u0e25\u0e32\u0e17\u0e35\u0e48\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e07\u0e32\u0e19</label><div id="plAdded" style="font-size:13px;color:#8B6F5E;padding:4px 0;"></div></div>');
   parts.push('<div class="form-row"><label>\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e2b\u0e15\u0e38 (\u0e04\u0e2d\u0e25\u0e31\u0e21\u0e19\u0e4c\u0e16\u0e31\u0e14\u0e08\u0e32\u0e01 complete)</label><textarea id="plNt" placeholder="\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e40\u0e15\u0e34\u0e21..."></textarea></div>');
   parts.push('<div style="font-size:11px;color:#B09080;margin-bottom:8px;">\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e41\u0e25\u0e49\u0e27\u0e40\u0e02\u0e35\u0e22\u0e19\u0e25\u0e07\u0e41\u0e17\u0e47\u0e1a Progress \u0e43\u0e19 DC platform \u0e17\u0e31\u0e19\u0e17\u0e35 \u00b7 \u0e25\u0e1a\u0e04\u0e25\u0e34\u0e1b\u0e43\u0e2b\u0e49\u0e25\u0e1a\u0e43\u0e19 Sheet</div>');
@@ -4877,8 +4898,25 @@ function openPipelinePage(){
   // ── sync กับแท็บ Progress (DC platform) : ข้อมูลจริงอยู่ใน Sheet ชุดเดียว ──
   parts.push('var CACHE_KEY="dcProcess",POLL_MS=15000,pendingWrites=0,lastWriteAt=0,lastSig="",lastSyncAt=0,syncErr=false;');
   parts.push('function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}');
-  parts.push('function normRow(r){return{id:String(r.id||""),title:String(r.title||""),category:String(r.category||""),channel:String(r.channel||"dc-dental"),stage:String(r.stage||"storyboard"),addedAt:String(r.addedAt||""),note:String(r.note||"")};}');
+  parts.push('function normRow(r){return{id:String(r.id||""),title:String(r.title||""),category:String(r.category||""),channel:String(r.channel||"dc-dental"),stage:String(r.stage||"storyboard"),addedAt:String(r.addedAt||""),note:String(r.note||""),shootAt:String(r.shootAt||""),shootDoc:String(r.shootDoc||"")};}');
   parts.push('function fmtAdded(v){if(!v)return"";var d=new Date(v);if(isNaN(d))return v;return d.toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"2-digit"})+" "+d.toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"});}');
+  parts.push("var DOCTORS=[\"dr.north\",\"dr.daran\",\"dr.pearn\"];");
+  parts.push("function parseShoot(v){if(!v)return null;var m=String(v).match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})(?:\\s+(\\d{1,2}):(\\d{2}))?/);if(m)return new Date(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0));var d=new Date(v);return isNaN(d)?null:d;}");
+  parts.push("function fmtShoot(v){var d=parseShoot(v);if(!d)return v||\"\";var s=d.toLocaleDateString(\"th-TH\",{weekday:\"short\",day:\"numeric\",month:\"short\"});if(d.getHours()||d.getMinutes())s+=\" \"+d.toLocaleTimeString(\"th-TH\",{hour:\"2-digit\",minute:\"2-digit\"})+\" น.\";return s;}");
+  parts.push("function toLocalInput(v){var d=parseShoot(v);if(!d)return\"\";function p(n){return(n<10?\"0\":\"\")+n;}return d.getFullYear()+\"-\"+p(d.getMonth()+1)+\"-\"+p(d.getDate())+\"T\"+p(d.getHours())+\":\"+p(d.getMinutes());}");
+  parts.push("function shootDays(it){var d=parseShoot(it.shootAt);if(!d)return null;var a=new Date(d);a.setHours(0,0,0,0);var t=new Date();t.setHours(0,0,0,0);return Math.round((a-t)/864e5);}");
+  parts.push("function shootBadge(it){");
+  parts.push("  if(!it.shootAt&&!it.shootDoc)return\"\";");
+  parts.push("  var dd=shootDays(it),shot=getStIdx(it.stage)>getStIdx(\"shooting\"),bg=\"#F3E5F5\",fg=\"#8E44AD\",tag=\"\";");
+  parts.push("  if(shot){bg=\"#F1F3F5\";fg=\"#95A5A6\";}");
+  parts.push("  else if(dd===0){bg=\"#FFF3E0\";fg=\"#E67E22\";tag=\" · วันนี้!\";}");
+  parts.push("  else if(dd===1){bg=\"#FFF3E0\";fg=\"#E67E22\";tag=\" · พรุ่งนี้\";}");
+  parts.push("  else if(dd!==null&&dd>1&&dd<=7){tag=\" · อีก \"+dd+\" วัน\";}");
+  parts.push("  else if(dd!==null&&dd<0&&it.stage===\"storyboard\"){bg=\"#FDECEC\";fg=\"#C0392B\";tag=\" · เลยนัดแล้ว ยังไม่ติ๊กถ่ายทำ\";}");
+  parts.push("  var txt=\"📅 นัดถ่าย \"+(it.shootAt?esc(fmtShoot(it.shootAt)):\"(ยังไม่ลงวัน)\")+(it.shootDoc?\" · 👩‍⚕️ \"+esc(it.shootDoc):\"\")+tag;");
+  parts.push("  return\"<div class=\\\"clip-sub\\\"><span style=\\\"display:inline-block;background:\"+bg+\";color:\"+fg+\";border-radius:6px;padding:1px 8px;font-weight:700;\\\">\"+txt+\"</span></div>\";");
+  parts.push("}");
+  parts.push("function buildDocList(){var dl=document.getElementById(\"plDocList\");if(!dl)return;var set={};DOCTORS.forEach(function(d){set[d]=1;});items.forEach(function(it){if(it.shootDoc)set[it.shootDoc]=1;});dl.innerHTML=Object.keys(set).map(function(d){return\"<option value=\\\"\"+esc(d)+\"\\\">\";}).join(\"\");}");
   parts.push('function setSyncBadge(){var b=document.getElementById("syncBadge");if(!b)return;if(syncErr){b.textContent="\u26A0\uFE0F \u0e40\u0e0a\u0e37\u0e48\u0e2d\u0e21 Sheet \u0e44\u0e21\u0e48\u0e44\u0e14\u0e49 (\u0e01\u0e14\u0e25\u0e2d\u0e07\u0e43\u0e2b\u0e21\u0e48)";b.style.background="rgba(231,76,60,0.85)";return;}if(pendingWrites>0){b.textContent="\u23F3 \u0e01\u0e33\u0e25\u0e31\u0e07\u0e40\u0e02\u0e35\u0e22\u0e19\u0e25\u0e07 Sheet...";b.style.background="rgba(255,255,255,0.18)";return;}if(!lastSyncAt)return;b.textContent="\uD83D\uDFE2 Sync \u0e01\u0e31\u0e1a Sheet \u00b7 "+new Date(lastSyncAt).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit",second:"2-digit"});b.style.background="rgba(39,174,96,0.85)";}');
   parts.push('function saveCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify({items:items,categories:categories}));}catch(e){}}');
   parts.push('function applyServerData(j){');
@@ -4934,8 +4972,8 @@ function openPipelinePage(){
   parts.push('function getSt(k){return STAGES.find(function(s){return s.key===k;})||STAGES[0];}');
   parts.push('function setChF(v){chF=v;document.querySelectorAll("[data-ch]").forEach(function(b){b.classList.toggle("active",b.dataset.ch===v);});renderPL();}');
   parts.push('function setStF(v,btn){stF=v;document.querySelectorAll("[data-st]").forEach(function(b){b.classList.toggle("active",b.dataset.st===v);});renderPL();}');
-  parts.push('var SORT_LABEL={stage:"เรียง: Stage ▾",number:"เรียง: เลข ▾",added:"เรียง: เพิ่มล่าสุด ▾"};');
-  parts.push('function toggleSort(){sortMode=sortMode==="stage"?"number":sortMode==="number"?"added":"stage";var btn=document.getElementById("sortBtn");if(btn){var on=sortMode!=="stage";btn.textContent=SORT_LABEL[sortMode];btn.style.background=on?"#1A6FB5":"white";btn.style.color=on?"white":"#7F8C8D";btn.style.borderColor=on?"#1A6FB5":"#D0DCE8";}renderPL();}');
+  parts.push('var SORT_LABEL={stage:"เรียง: Stage ▾",number:"เรียง: เลข ▾",added:"เรียง: เพิ่มล่าสุด ▾",shoot:"เรียง: วันนัดถ่าย ▾"};');
+  parts.push('function toggleSort(){sortMode=sortMode==="stage"?"number":sortMode==="number"?"added":sortMode==="added"?"shoot":"stage";var btn=document.getElementById("sortBtn");if(btn){var on=sortMode!=="stage";btn.textContent=SORT_LABEL[sortMode];btn.style.background=on?"#1A6FB5":"white";btn.style.color=on?"white":"#7F8C8D";btn.style.borderColor=on?"#1A6FB5":"#D0DCE8";}renderPL();}');
   parts.push('function renderSummary(){');
   parts.push('  var bar=document.getElementById("plSummary");if(!bar)return;');
   parts.push('  var c={};STAGES.forEach(function(s){c[s.key]=0;});');
@@ -4956,9 +4994,9 @@ function openPipelinePage(){
   parts.push('  var list=items.filter(function(it){');
   parts.push('    if(stF!=="all"&&it.stage!==stF)return false;');
   parts.push('    if(chF!=="all"&&(it.category||"-")!==chF)return false;');
-  parts.push('    if(q&&it.title.toLowerCase().indexOf(q)<0&&(it.note||"").toLowerCase().indexOf(q)<0)return false;');
+  parts.push('    if(q&&it.title.toLowerCase().indexOf(q)<0&&(it.note||"").toLowerCase().indexOf(q)<0&&(it.shootDoc||"").toLowerCase().indexOf(q)<0)return false;');
   parts.push('    return true;');
-  parts.push('  }).sort(function(a,b){if(sortMode==="added"){var ta=Date.parse(a.addedAt)||0,tb=Date.parse(b.addedAt)||0;if(ta!==tb)return tb-ta;return (parseInt(b.id,10)||0)-(parseInt(a.id,10)||0);}if(sortMode==="number"){var na=parseInt((a.title.match(/^\\d+/)||[""])[0],10),nb=parseInt((b.title.match(/^\\d+/)||[""])[0],10);if(!isNaN(na)&&!isNaN(nb))return na-nb;if(!isNaN(na))return -1;if(!isNaN(nb))return 1;return 0;}return getStIdx(a.stage)-getStIdx(b.stage);});');
+  parts.push('  }).sort(function(a,b){if(sortMode==="shoot"){var sa=shootDays(a),sb=shootDays(b);function rk(x){return x===null?2:x<0?1:0;}if(rk(sa)!==rk(sb))return rk(sa)-rk(sb);if(sa===null)return getStIdx(a.stage)-getStIdx(b.stage);var ta=parseShoot(a.shootAt)-0,tb=parseShoot(b.shootAt)-0;return sa<0?tb-ta:ta-tb;}if(sortMode==="added"){var ta=Date.parse(a.addedAt)||0,tb=Date.parse(b.addedAt)||0;if(ta!==tb)return tb-ta;return (parseInt(b.id,10)||0)-(parseInt(a.id,10)||0);}if(sortMode==="number"){var na=parseInt((a.title.match(/^\\d+/)||[""])[0],10),nb=parseInt((b.title.match(/^\\d+/)||[""])[0],10);if(!isNaN(na)&&!isNaN(nb))return na-nb;if(!isNaN(na))return -1;if(!isNaN(nb))return 1;return 0;}return getStIdx(a.stage)-getStIdx(b.stage);});');
   parts.push('  currentFiltered=list;');
   parts.push('  var chkAll=document.getElementById("chkAll");');
   parts.push('  if(chkAll)chkAll.checked=list.length>0&&list.every(function(it){return selectedIds.has(it.id);});');
@@ -4986,6 +5024,7 @@ function openPipelinePage(){
   parts.push('    var dlB="";if(it.deadline&&it.stage!=="complete"){var td=new Date();td.setHours(0,0,0,0);var dl=new Date(it.deadline);dl.setHours(0,0,0,0);var dff=Math.round((dl-td)/864e5);if(dff<0)dlB="<span style=\\"background:#FDECEC;color:#C0392B;border-radius:5px;padding:1px 6px;font-size:9px;font-weight:700;margin-left:6px;\\">\uD83D\uDEA8 \u0E40\u0E01\u0E34\u0E19 "+Math.abs(dff)+"\u0E27\u0E31\u0E19</span>";else if(dff<=3)dlB="<span style=\\"background:#FEF3E2;color:#E67E22;border-radius:5px;padding:1px 6px;font-size:9px;font-weight:700;margin-left:6px;\\">\u26A0\uFE0F \u0E2D\u0E35\u0E01 "+dff+"\u0E27\u0E31\u0E19</span>";else dlB="<span style=\\"background:#EBF5FB;color:#2980B9;border-radius:5px;padding:1px 6px;font-size:9px;margin-left:6px;\\">\uD83D\uDCC5 "+it.deadline+"</span>";}');
   parts.push('    rows+="<div style=\\"min-width:0\\"><div class=\\"clip-title\\" title=\\""+esc(it.title)+"\\">"+esc(it.title)+dlB+"</div>";');
   parts.push('    if(it.addedAt)rows+="<div class=\\"clip-sub\\">\uD83D\uDD52 \u0e40\u0e1e\u0e34\u0e48\u0e21\u0e07\u0e32\u0e19 "+esc(fmtAdded(it.addedAt))+"</div>";');
+  parts.push('    rows+=shootBadge(it);');
   parts.push('    if(it.note)rows+="<div class=\\"clip-sub\\">\uD83D\uDCCE "+esc(it.note)+"</div>";');
   parts.push('    rows+="<div class=\\"stage-compact\\" id=\\"sc-"+it.id+"\\"><span class=\\"ch-badge\\" style=\\"background:"+ch.bg+";color:"+ch.fg+"\\">"+ch.label+"</span><span class=\\"sc-stage\\" style=\\"background:"+STAGES[ci].color+";color:white;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;\\">"+STAGES[ci].icon+" "+STAGES[ci].label+"</span><span class=\\"sc-step\\" style=\\"color:#B09080;font-size:10px;\\">"+(ci+1)+"/7</span></div>";');
   parts.push('    rows+="</div>";');
@@ -5080,6 +5119,7 @@ function openPipelinePage(){
   parts.push('  document.getElementById("plTit").value="";');
   parts.push('  buildCatSelects();var sel=document.getElementById("plCh");if(chF!=="all")sel.value=chF;');
   parts.push('  document.getElementById("plNt").value="";');
+  parts.push('  buildDocList();var sI=document.getElementById("plShoot");sI.value="";sI.dataset.orig="";document.getElementById("plDoc").value="";');
   parts.push('  document.getElementById("plAddedRow").style.display="none";');
   parts.push('  document.getElementById("plModal").classList.add("open");');
   parts.push('}');
@@ -5090,6 +5130,7 @@ function openPipelinePage(){
   parts.push('  document.getElementById("plTit").value=it.title;');
   parts.push('  buildCatSelects();document.getElementById("plCh").value=it.category||"";');
   parts.push('  document.getElementById("plNt").value=it.note||"";');
+  parts.push('  buildDocList();var sI=document.getElementById("plShoot");sI.value=toLocalInput(it.shootAt);sI.dataset.orig=sI.value;document.getElementById("plDoc").value=it.shootDoc||"";');
   parts.push('  document.getElementById("plAddedRow").style.display=it.addedAt?"block":"none";');
   parts.push('  document.getElementById("plAdded").textContent=fmtAdded(it.addedAt);');
   parts.push('  document.getElementById("plModal").classList.add("open");');
@@ -5101,13 +5142,14 @@ function openPipelinePage(){
   parts.push('  var eid=document.getElementById("plEId").value;');
   parts.push('  var cat=document.getElementById("plCh").value;');
   parts.push('  var note=document.getElementById("plNt").value.trim();');
+  parts.push('  var sI=document.getElementById("plShoot"),shootIn=sI.value,shootDoc=document.getElementById("plDoc").value.trim(),shootChanged=shootIn!==(sI.dataset.orig||"");');
   parts.push('  var tmpId=eid||("new_"+Date.now());');
   parts.push('  var ex=items.find(function(p){return p.id===tmpId;});');
-  parts.push('  if(ex){ex.title=title;ex.category=cat;ex.note=note;}');
-  parts.push('  else items.unshift({id:tmpId,title:title,category:cat,channel:"dc-dental",stage:"storyboard",addedAt:new Date().toISOString(),note:note});');
+  parts.push('  if(ex){ex.title=title;ex.category=cat;ex.note=note;ex.shootDoc=shootDoc;if(shootChanged)ex.shootAt=shootIn;}');
+  parts.push('  else items.unshift({id:tmpId,title:title,category:cat,channel:"dc-dental",stage:"storyboard",addedAt:new Date().toISOString(),note:note,shootAt:shootIn,shootDoc:shootDoc});');
   parts.push('  saveCache();closeModal();renderChPills();renderPL();showNoti("💾 กำลังเขียนลง Sheet...","#8B6F5E");');
   // คลิปใหม่: ไม่ส่ง id → Apps Script ใช้แถวว่างถัดไปใน Progress แล้วตอบ id จริงกลับมา
-  parts.push('  var post={title:title,category:cat,note:note};if(eid)post.id=eid;else post.stage="storyboard";');
+  parts.push('  var post={title:title,category:cat,note:note,shootDoc:shootDoc};if(shootChanged)post.shootAt=shootIn;if(eid)post.id=eid;else post.stage="storyboard";');
   parts.push('  var d=await pushToSheet([post]);var r=d&&d.results&&d.results[0];');
   parts.push('  if(r&&r.ok){if(!eid&&r.item){var i=items.findIndex(function(p){return p.id===tmpId;});if(i>=0)items[i]=normRow(r.item);saveCache();renderPL();}showNoti(eid?"✅ บันทึกลง Sheet แล้ว":"✅ เพิ่มใน Sheet แล้ว (#"+(r.item?r.item.id:"")+")","#27AE60");}');
   parts.push('  else showNoti("⚠️ เขียน Sheet ไม่สำเร็จ"+(r&&r.error?" ("+r.error+")":""),"#E67E22");');
@@ -5416,7 +5458,9 @@ function dbOrgStats(){
     return {acct:c.acct>=0?r[c.acct]:'',desc:c.desc>=0?String(r[c.desc]||''):'',time:c.time>=0?r[c.time]:'',
       type:c.type>=0?(r[c.type]||'อื่นๆ'):c.dur>=0?durBucket(dur):'อื่นๆ',
       link:c.link>=0?r[c.link]:'',reach:dbNum(r[mainCol]),views:c.views>=0&&c.views!==mainCol?dbNum(r[c.views]):c.v3>=0&&c.v3!==mainCol?dbNum(r[c.v3]):0,
-      eng,dur,avgSec:c.avgSec>=0?dbNum(r[c.avgSec]):NaN,min1:c.min1>=0?dbNum(r[c.min1]):NaN};
+      eng,dur,avgSec:c.avgSec>=0?dbNum(r[c.avgSec]):NaN,min1:c.min1>=0?dbNum(r[c.min1]):NaN,
+      react:c.react>=0?dbNum(r[c.react]):NaN,comm:c.comm>=0?dbNum(r[c.comm]):NaN,share:c.share>=0?dbNum(r[c.share]):NaN,save:c.save>=0?dbNum(r[c.save]):NaN,
+      date:dbParseMetaDate(c.time>=0?r[c.time]:'')};
   }).filter(p=>p.reach||p.views||p.desc);
   const T={posts:posts.length,reach:posts.reduce((s,p)=>s+p.reach,0),eng:posts.reduce((s,p)=>s+p.eng,0),views:posts.reduce((s,p)=>s+p.views,0)};
   T.avgReach=T.posts?T.reach/T.posts:0;T.er=T.reach?T.eng/T.reach:0;
@@ -5425,7 +5469,7 @@ function dbOrgStats(){
   const typeLabel=c.type>=0?'ประเภทโพสต์':c.dur>=0?'ความยาวคลิป':'ประเภทโพสต์';
   const hasAvgSec=c.avgSec>=0,hasViews2=posts.some(p=>p.views);
   const secs=posts.filter(p=>isFinite(p.avgSec));T.avgSec=secs.length?secs.reduce((s,p)=>s+p.avgSec,0)/secs.length:NaN;
-  return {posts,T,byType:grp('type'),byAcct:c.acct>=0?grp('acct'):[],top:[...posts].sort((a,b)=>b.reach-a.reach).slice(0,10),metricLabel,typeLabel,hasAvgSec,hasViews2};
+  return {posts,T,byType:grp('type'),byAcct:c.acct>=0?grp('acct'):[],top:[...posts].sort((a,b)=>b.reach-a.reach).slice(0,10),metricLabel,typeLabel,hasAvgSec,hasViews2,hasShare:c.share>=0,hasSave:c.save>=0};
 }
 
 // ---------- อัปโหลด ----------
@@ -5447,7 +5491,15 @@ async function uploadMetaFiles(kind,files){
     }
     if(!headers.length){info.textContent='⚠️ ไม่พบข้อมูลในไฟล์';return;}
     rows.forEach(r=>{for(let i=0;i<headers.length;i++)if(r[i]==null)r[i]='';});
-    const filename=files.map(f=>f.name).join(', ');
+    let filename=files.map(f=>f.name).join(', ');
+    let msg='';
+    if(kind==='organic'){
+      const mg=dbMergeOrganic(dbState.meta.organic,headers,rows);
+      headers=mg.headers;rows.length=0;mg.rows.forEach(r=>rows.push(r));
+      const old=dbState.meta.organic&&dbState.meta.organic.filename;
+      if(old)filename=(old+', '+filename).slice(-300);
+      msg='เพิ่มใหม่ '+mg.added+' · อัปเดต '+mg.replaced+' · รวม '+rows.length+' โพสต์';
+    }
     dbState.meta[kind]={headers,rows,filename,uploadedAt:new Date().toISOString()};
     renderDashboard();
     info.textContent='⏳ อ่านได้ '+rows.length+' แถว กำลังบันทึกลง Sheet...';
@@ -5456,7 +5508,7 @@ async function uploadMetaFiles(kind,files){
     const d=JSON.parse(await r.text());
     if(!d||!d.ok)throw new Error(d&&d.error||'save failed');
     renderDashboard();
-    showNoti('✅ บันทึกข้อมูล Meta ลง Sheet แล้ว','#27AE60');
+    showNoti('✅ บันทึกข้อมูล Meta ลง Sheet แล้ว'+(msg?' — '+msg:''),'#27AE60');
   }catch(e){
     console.warn('meta upload',e);
     info.textContent='⚠️ แสดงผลได้ แต่บันทึกลง Sheet ไม่สำเร็จ ('+e.message+') — รีเฟรชแล้วข้อมูลจะหาย';
@@ -5700,6 +5752,7 @@ function renderDashboard(){
       return '<div class="it" title="'+escHtml(chLabel(x.ch)+': เดือนนี้ '+x.now+' · เดือนก่อน '+x.prev)+'"><div class="av">'+chEmoji(x.ch)+'</div><div class="tx"><b>'+escHtml(chLabel(x.ch))+'</b><span>เดือนนี้ '+x.now+' โพสต์ · เดือนก่อน '+x.prev+'</span></div><div class="rk">'+(i+1)+' '+ar+'</div></div>';
     }).join('')||'<div class="db-empty">ไม่มีข้อมูล</div>');
   }else['dbPlan','dbLeader'].forEach(id=>set(id,loading));
+  set('dbShoots',dbState.progress?dbShootHtml(dbState.progress):loading);
   set('dbAtRisk',M&&C.chans.length?(M.atRisk.length?M.atRisk.map(x=>{const s=dbStageMeta(x.it.stage);
     return '<div class="it"><div class="av" style="background:'+s.bg+'">'+s.icon+'</div><div class="tx"><b>#'+escHtml(x.it.id)+' '+escHtml(x.it.title.replace(/^\d+\s*/,''))+'</b><span>'+x.chs.map(c=>escHtml(chLabel(c))).join(', ')+' · ตอนนี้ขั้น '+s.label+'</span></div><div class="rk" style="font-size:11px;color:#F0483E;white-space:nowrap">'+dbDateThai(x.p.date)+'</div></div>';}).join(''):'<div class="db-empty">โพสต์ 7 วันข้างหน้างานพร้อมหมดแล้ว 👍</div>'):loading);
 
@@ -5726,7 +5779,7 @@ function renderDashboard(){
 
   // ---- Organic ----
   const mo=dbState.meta.organic;
-  set('dbOrgInfo',mo?'📄 '+escHtml(mo.filename||'ข้อมูลใน Sheet')+(mo.uploadedAt?' · '+new Date(mo.uploadedAt).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'');
+  set('dbOrgInfo',mo?(mo.log?'🔄 ':'📄 ')+escHtml(mo.filename||'ข้อมูลใน Sheet')+(mo.uploadedAt?' · '+new Date(mo.uploadedAt).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''):'');
   if(O&&O.error)set('dbOrg','<div class="db-empty">⚠️ '+escHtml(O.error)+'<br>คอลัมน์ที่เจอ: '+escHtml(O.headers.join(', '))+'</div>');
   else if(O){
     const TI={reels:'🎬',reel:'🎬',video:'🎬','วิดีโอ':'🎬','รีล':'🎬',photos:'🖼️',photo:'🖼️','รูปภาพ':'🖼️',carousel:'🎠','ภาพหมุน':'🎠',text:'📝',links:'🔗',stories:'📱'};
@@ -5738,8 +5791,302 @@ function renderDashboard(){
     h+=O.top.map(p=>'<tr><td style="white-space:nowrap">'+escHtml(p.time)+'</td>'+(O.byAcct.length>1?'<td>'+escHtml(p.acct)+'</td>':'')+'<td>'+escHtml(p.type)+'</td><td>'+(p.link?'<a href="'+escHtml(p.link)+'" target="_blank" rel="noopener" style="color:#3B5BDB">':'')+escHtml(p.desc.slice(0,70)||(p.dur?'คลิปยาว '+Math.round(p.dur)+' วิ':'(ไม่มีคำอธิบาย)'))+(p.link?'</a>':'')+'</td><td class="num">'+dbFmt(p.reach)+'</td>'+(O.hasViews2?'<td class="num">'+dbFmt(p.views)+'</td>':'')+(O.hasAvgSec?'<td class="num">'+(isFinite(p.avgSec)?dbFmt(p.avgSec,1):'–')+'</td>':'')+'<td class="num">'+dbFmt(p.eng)+'</td></tr>').join('');
     set('dbOrg',h+'</tbody></table></div>');
   }else set('dbOrg','');
+  dbRenderMonthly(O);
 }
 
+// ================================================
+// MONTHLY CONTENT PERFORMANCE — (1) คิด/ผลิต (2) ลงจริง vs แผน (3) Top 5 (4) Reach/Engagement/Share/Save
+// ================================================
+let dbMonthSel='',dbTopBy='reach';
+const DB_MON_FULL=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+function dbMonthKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+function dbMonthLabel(k){const [y,m]=k.split('-');return DB_MON_FULL[+m-1]+' '+(+y+543);}
+function dbPrevMonth(k){const [y,m]=k.split('-').map(Number);return dbMonthKey(new Date(y,m-2,1));}
+// เวลาเผยแพร่จาก Meta: "10/31/2026 19:50" (เดือน/วัน) หรือ "31/10/2026" (วัน/เดือน ถ้าเลขแรก > 12) หรือ ISO
+function dbParseMetaDate(v){
+  const s=String(v||'').trim();if(!s)return null;
+  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(m){let a=+m[1],b=+m[2];const y=+m[3]>2400?+m[3]-543:+m[3];return a>12?new Date(y,b-1,a):new Date(y,a-1,b);}
+  const d=new Date(s);return isNaN(d)?null:d;
+}
+// ชื่อเพจ/บัญชีใน Meta → ช่องในปฏิทิน
+function dbPageCh(name){
+  const s=String(name||'').toLowerCase();
+  if(/tiktok/.test(s))return s.includes('aligner')?'tiktok-aligner':s.includes('north')?'north-tiktok':'tiktok-dc';
+  if(/aligner|จัดฟันใส ดีซี/.test(s))return 'dc-aligner';
+  if(/north/.test(s))return 'dr-north';
+  if(/daran/.test(s))return 'dr-daran';
+  if(/pearn/.test(s))return 'dr-pearn';
+  if(/implant|รากฟันเทียม/.test(s))return 'implant';
+  if(/judfun|junfun|จัดฟัน ?review|จัดฟันรีวิว/.test(s))return 'junfun';
+  if(/dc[ _.]?dental|dental ?clinic|ดีซี/.test(s))return 'dc-dental';
+  return '';
+}
+function dbPct(a,b){return b?a/b:NaN;}
+function dbDelta(cur,prev,isRate){
+  if(!isFinite(cur)||!isFinite(prev)||!prev)return '';
+  const d=isRate?(cur-prev)*100:(cur/prev-1)*100;
+  const up=d>=0;
+  return '<span class="'+(up?'up':'dn')+'" style="font-size:11px;font-weight:600">'+(up?'▲ ':'▼ ')+dbFmt(Math.abs(d),1)+(isRate?' จุด':'%')+'</span> <span style="color:#9CA3AF;font-size:10.5px">เทียบเดือนก่อน</span>';
+}
+function dbMonthAgg(posts){
+  const n=posts.length,sum=k=>posts.reduce((s,p)=>s+(isFinite(p[k])?p[k]:0),0);
+  const a={n,reach:sum('reach'),eng:sum('eng'),share:sum('share'),save:sum('save'),comm:sum('comm'),react:sum('react')};
+  a.avgReach=n?a.reach/n:NaN;a.er=dbPct(a.eng,a.reach);a.sr=dbPct(a.share,a.reach);a.svr=dbPct(a.save,a.reach);
+  return a;
+}
+function dbMonthOptions(O){
+  const set=new Set();const now=new Date();
+  for(let i=0;i<12;i++)set.add(dbMonthKey(new Date(now.getFullYear(),now.getMonth()-i,1)));
+  if(O&&O.posts)O.posts.forEach(p=>{if(p.date)set.add(dbMonthKey(p.date));});
+  return [...set].filter(k=>k<=dbMonthKey(now)).sort().reverse();
+}
+
+function dbRenderMonthly(O){
+  const set=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h;};
+  const chLabel=ch=>(CHANNEL_META[ch]||{}).label||ch;
+  const now=new Date();
+  if(!dbMonthSel)dbMonthSel=dbMonthKey(new Date(now.getFullYear(),now.getMonth()-1,1));   // ค่าเริ่มต้น = เดือนที่แล้ว
+  const sel=document.getElementById('dbMonthSel');
+  if(sel){const opts=dbMonthOptions(O);if(!opts.includes(dbMonthSel))opts.push(dbMonthSel);
+    sel.innerHTML=opts.map(k=>'<option value="'+k+'">'+dbMonthLabel(k)+(k===dbMonthKey(now)?' (เดือนนี้)':'')+'</option>').join('');sel.value=dbMonthSel;}
+  const M=dbMonthSel,PM=dbPrevMonth(M);
+  const [yy,mm]=M.split('-').map(Number);const mStart=dbIso(new Date(yy,mm-1,1)),mEnd=dbIso(new Date(yy,mm,0));
+
+  // ---------- (1) คิด / ผลิต จาก Progress ----------
+  const rows=(dbState.progress||[]).filter(r=>!dbIsCancelled(r));
+  const inM=v=>{if(!v)return false;const d=new Date(v);return !isNaN(d)&&dbMonthKey(d)===M;};
+  const firstAdded=rows.map(r=>r.addedAt).filter(Boolean).map(v=>new Date(v)).filter(d=>!isNaN(d)).sort((a,b)=>a-b)[0];
+  const firstDone=rows.map(r=>r.completedAt).filter(Boolean).map(v=>new Date(v)).filter(d=>!isNaN(d)).sort((a,b)=>a-b)[0];
+  const ideas=rows.filter(r=>inM(r.addedAt));
+  const addTracked=firstAdded&&dbMonthKey(firstAdded)<=M;
+  // ผลิตเสร็จ: ใช้ "วันที่ complete" ถ้าเริ่มเก็บแล้ว ไม่งั้นประมาณจากคลิปที่แพลนลงเดือนนั้นและตอนนี้ complete แล้ว
+  let produced=rows.filter(r=>inM(r.completedAt)),prodEst=false;
+  if(!(firstDone&&dbMonthKey(firstDone)<=M)){
+    const ids=new Set();Object.keys(dbState.cal).forEach(ch=>(dbState.cal[ch]||[]).forEach(p=>{const m=String(p.title||'').match(/^\s*(\d+)(?!\d)/);if(m&&p.date&&p.date.slice(0,7)===M)ids.add(m[1]);}));
+    produced=rows.filter(r=>ids.has(String(r.id))&&r.stage==='complete');prodEst=true;
+  }
+
+  // ---------- (2) แผน vs ลงจริง ----------
+  const metaPosts=(O&&!O.error?O.posts:[]).filter(p=>p.date);
+  const mPosts=metaPosts.filter(p=>dbMonthKey(p.date)===M);
+  const pPosts=metaPosts.filter(p=>dbMonthKey(p.date)===PM);
+  const covDates=mPosts.map(p=>dbIso(p.date)).sort();
+  const covFrom=covDates[0],covTo=covDates[covDates.length-1];
+  // ช่วงที่ไฟล์ Meta ครอบคลุมจริง (ทั้งไฟล์) — ใช้ตัดแผนให้เทียบในช่วงเดียวกัน
+  const allDates=metaPosts.map(p=>dbIso(p.date)).sort();
+  const rangeFrom=allDates.length?(allDates[0]>mStart?allDates[0]:mStart):mStart;
+  const rangeTo=allDates.length?(allDates[allDates.length-1]<mEnd?allDates[allDates.length-1]:mEnd):mEnd;
+  const metaCh={};mPosts.forEach(p=>{const ch=dbPageCh(p.acct);(metaCh[ch]||(metaCh[ch]=[])).push(p);});
+  const metaChAll=new Set(metaPosts.map(p=>dbPageCh(p.acct)));
+  let planTotal=0,planCov=0,actualTotal=mPosts.length;
+  const planRows=Object.keys(CHANNEL_META).map(ch=>{
+    const ps=(dbState.cal[ch]||[]).filter(p=>p.date&&p.date>=mStart&&p.date<=mEnd);
+    const cov=ps.filter(p=>p.date>=rangeFrom&&p.date<=rangeTo).length;
+    planTotal+=ps.length;
+    const hasMeta=metaChAll.has(ch);
+    if(hasMeta)planCov+=cov;
+    return {ch,plan:ps.length,cov,actual:hasMeta?(metaCh[ch]||[]).length:null};
+  }).filter(r=>r.plan||r.actual);
+  const unmatched=(metaCh['']||[]);
+  const coveredActual=planRows.reduce((s,r)=>s+(r.actual||0),0);
+
+  // tiles
+  let t='';
+  t+=dbTile('💡 คอนเทนต์ที่คิด (เพิ่มใน Progress)',addTracked?dbFmt(ideas.length):'–',addTracked?'คลิปใหม่ที่เพิ่มในเดือนนี้':'เริ่มเก็บวันที่เพิ่มงาน '+(firstAdded?dbDateThai(dbIso(firstAdded)):'ตั้งแต่ตอนนี้'));
+  t+=dbTile('🎬 ผลิตเสร็จ (complete)',dbFmt(produced.length)+(prodEst?' <small>≈</small>':''),prodEst?'ประมาณจากคลิปที่แพลนลงเดือนนี้ที่ complete แล้ว':'ติ๊ก complete ในเดือนนี้');
+  t+=dbTile('📅 แผนการลง',dbFmt(planTotal),'โพสต์ในปฏิทินทุกช่อง');
+  t+=dbTile('📤 ลงจริง (Meta)',mPosts.length?dbFmt(actualTotal)+(planCov?'<small> / '+planCov+' แผน</small>':''):'–',mPosts.length?(planCov?'ตามแผน '+dbFmt(coveredActual/planCov*100)+'% · ':'')+'ข้อมูล '+dbDateThai(covFrom)+'–'+dbDateThai(covTo):'ยังไม่มีข้อมูล Meta ของเดือนนี้');
+  set('dbMTiles',t);
+
+  // (1) คลิปที่คิดเดือนนี้ ตอนนี้ถึงขั้นไหน
+  if(addTracked&&ideas.length){
+    const by={};ideas.forEach(r=>by[r.stage]=(by[r.stage]||0)+1);
+    set('dbMIdeas',dbHRows(PL_STAGES.filter(s=>by[s.key]).map(s=>({icon:s.icon,iconBg:s.bg,label:s.label,value:by[s.key],right:'<b>'+by[s.key]+'</b> คลิป'})),'blue')
+      +'<div class="db-hint" style="margin:12px 0 0">'+ideas.slice(0,6).map(r=>'#'+escHtml(r.id)+' '+escHtml(r.title.replace(/^\d+\s*/,'').slice(0,28))).join(' · ')+(ideas.length>6?' …':'')+'</div>');
+  }else set('dbMIdeas','<div class="db-empty">'+(addTracked?'ไม่มีคลิปใหม่ในเดือนนี้':'ยังไม่มีข้อมูล — ระบบเริ่มลง "วันที่/เวลาที่เพิ่มงาน" ให้อัตโนมัติตั้งแต่ '+(firstAdded?dbDateThai(dbIso(firstAdded)):'ตอนนี้')+' เดือนถัดไปจะมีตัวเลขครบ')+'</div>');
+
+  // (2) แผน vs จริง แยกช่อง
+  set('dbMPlan',planRows.length?dbHRows(planRows.map(r=>{
+    if(r.actual==null)return {icon:(CHANNEL_META[r.ch]||{}).emoji||'📱',label:chLabel(r.ch),value:0,max:1,right:'แผน <b>'+r.plan+'</b> · <span style="color:#D1D5DB">ไม่มีข้อมูล Meta</span>',tip:chLabel(r.ch)+': ยังไม่ได้อัปโหลดข้อมูล Meta ของช่องนี้'};
+    const pct=r.cov?r.actual/r.cov:r.actual?1:0;
+    return {icon:(CHANNEL_META[r.ch]||{}).emoji||'📱',label:chLabel(r.ch),value:Math.min(pct,1),max:1,right:'<b>'+r.actual+'</b> / '+r.cov+' แผน'+(r.cov?' · '+dbFmt(pct*100)+'%':''),tip:chLabel(r.ch)+': ลงจริง '+r.actual+' จากแผน '+r.cov+' (ช่วง '+dbDateThai(rangeFrom)+'–'+dbDateThai(rangeTo)+') · แผนทั้งเดือน '+r.plan};
+  }),'good')+(unmatched.length?'<div class="db-hint" style="margin:10px 0 0">⚠️ จับคู่ช่องไม่ได้ '+unmatched.length+' โพสต์: '+escHtml([...new Set(unmatched.map(p=>p.acct))].join(', '))+'</div>':'')
+    +(mPosts.length&&(rangeFrom>mStart||rangeTo<mEnd)?'<div class="db-hint" style="margin:6px 0 0">เทียบแผนเฉพาะช่วงที่ไฟล์ Meta ครอบคลุม ('+dbDateThai(rangeFrom)+'–'+dbDateThai(rangeTo)+')</div>':''):'<div class="db-empty">ไม่มีแผนในปฏิทินเดือนนี้</div>');
+
+  // ---------- (3) Top 5 ----------
+  const hasSave=O&&O.hasSave,hasShare=O&&O.hasShare;
+  const byOpts=[['reach',(O&&O.metricLabel)||'Reach'],['eng','Engagement'],['share','Shares'],['save','Saves'],['er','Engagement rate']].filter(x=>(x[0]!=='save'||hasSave)&&(x[0]!=='share'||hasShare));
+  if(!byOpts.some(x=>x[0]===dbTopBy))dbTopBy='reach';
+  set('dbTopBySel',byOpts.map(x=>'<option value="'+x[0]+'"'+(x[0]===dbTopBy?' selected':'')+'>เรียงตาม '+x[1]+'</option>').join(''));
+  const val=(p,k)=>k==='er'?(p.reach?p.eng/p.reach:0):(p[k]||0);
+  const top=[...mPosts].filter(p=>dbTopBy!=='er'||p.reach>=50).sort((a,b)=>val(b,dbTopBy)-val(a,dbTopBy)).slice(0,5);
+  const ML=(O&&O.metricLabel)||'Reach';
+  set('dbMTop',top.length?'<div class="db-scroll"><table class="db-table"><thead><tr><th class="num">#</th><th>คอนเทนต์</th><th>เพจ/บัญชี</th><th>'+escHtml((O&&O.typeLabel)||'ประเภท')+'</th><th class="num">'+ML+'</th><th class="num">Engagement</th>'+(hasShare?'<th class="num">Shares</th>':'')+(hasSave?'<th class="num">Saves</th>':'')+'<th class="num">ER</th></tr></thead><tbody>'
+    +top.map((p,i)=>'<tr><td class="num"><span style="display:inline-flex;width:22px;height:22px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;font-size:11px;background:'+(i===0?'#FEF3C7':'#F3F4F6')+';color:'+(i===0?'#B45309':'#374151')+'">'+(i+1)+'</span></td><td>'+(p.link?'<a href="'+escHtml(p.link)+'" target="_blank" rel="noopener" style="color:#3B5BDB">':'')+escHtml(p.desc.slice(0,60)||(p.dur?'คลิปยาว '+Math.round(p.dur)+' วิ':'(ไม่มีคำอธิบาย)'))+(p.link?'</a>':'')+'<div style="font-size:10px;color:#9CA3AF">'+escHtml(p.time)+'</div></td><td style="font-size:11px">'+escHtml(p.acct)+'</td><td style="font-size:11px">'+escHtml(p.type)+'</td><td class="num"><b>'+dbFmt(p.reach)+'</b></td><td class="num">'+dbFmt(p.eng)+'</td>'+(hasShare?'<td class="num">'+dbFmt(p.share)+'</td>':'')+(hasSave?'<td class="num">'+dbFmt(p.save)+'</td>':'')+'<td class="num">'+(p.reach?dbFmt(p.eng/p.reach*100,1)+'%':'–')+'</td></tr>').join('')+'</tbody></table></div>'
+    :'<div class="db-empty">ยังไม่มีข้อมูล Meta ของเดือนนี้ — อัปโหลด CSV ในส่วน Organic (ข้อมูลจะสะสมต่อจากของเดิม)</div>');
+
+  // ---------- (4) วิเคราะห์ Reach / Engagement / Share / Save ----------
+  if(mPosts.length){
+    const a=dbMonthAgg(mPosts),b=pPosts.length>=5?dbMonthAgg(pPosts):null;   // เดือนก่อนข้อมูลน้อยเกินไป เทียบแล้วจะหลอกตา
+    let h='<div class="dbx-tiles" style="grid-template-columns:repeat(4,minmax(0,1fr))">';
+    h+=dbTile(ML+' รวม',dbFmt(a.reach),'เฉลี่ย '+dbFmt(a.avgReach)+'/โพสต์ '+(b?dbDelta(a.avgReach,b.avgReach):''));
+    h+=dbTile('Engagement',dbFmt(a.eng),'ER '+dbFmt(a.er*100,2)+'% '+(b?dbDelta(a.er,b.er,true):''));
+    h+=dbTile('Shares',hasShare?dbFmt(a.share):'–',hasShare?'ต่อ '+ML+' '+dbFmt(a.sr*100,2)+'% '+(b?dbDelta(a.sr,b.sr,true):''):'ไฟล์ไม่มีคอลัมน์ Shares');
+    h+=dbTile('Saves',hasSave?dbFmt(a.save):'–',hasSave?'ต่อ '+ML+' '+dbFmt(a.svr*100,2)+'% '+(b?dbDelta(a.svr,b.svr,true):''):'มีในไฟล์ export ของ IG');
+    h+='</div>';
+    // แยกตามประเภท/ความยาว
+    const g={};mPosts.forEach(p=>(g[p.type]||(g[p.type]=[])).push(p));
+    const types=Object.entries(g).map(([k,ps])=>({k,...dbMonthAgg(ps)})).sort((x,y)=>y.avgReach-x.avgReach);
+    h+='<div class="db-scroll" style="margin-top:14px"><table class="db-table"><thead><tr><th>'+escHtml(O.typeLabel)+'</th><th class="num">โพสต์</th><th class="num">'+ML+' เฉลี่ย</th><th class="num">ER</th>'+(hasShare?'<th class="num">Share rate</th>':'')+(hasSave?'<th class="num">Save rate</th>':'')+'</tr></thead><tbody>'
+      +types.map(x=>'<tr><td>'+escHtml(x.k)+'</td><td class="num">'+x.n+'</td><td class="num">'+dbFmt(x.avgReach)+'</td><td class="num">'+dbFmt(x.er*100,2)+'%</td>'+(hasShare?'<td class="num">'+dbFmt(x.sr*100,2)+'%</td>':'')+(hasSave?'<td class="num">'+dbFmt(x.svr*100,2)+'%</td>':'')+'</tr>').join('')+'</tbody></table></div>';
+    // ข้อสังเกตอัตโนมัติ
+    const ins=[];
+    const big=types.filter(x=>x.n>=2);
+    if(big.length>1)ins.push('📈 <b>'+escHtml(big[0].k)+'</b> ได้ '+ML+' เฉลี่ยสูงสุด ('+dbFmt(big[0].avgReach)+'/โพสต์) — '+escHtml(big[big.length-1].k)+' ต่ำสุด ('+dbFmt(big[big.length-1].avgReach)+')');
+    if(hasShare&&big.length>1){const s=[...big].sort((x,y)=>y.sr-x.sr)[0];if(s.share)ins.push('🔁 คนแชร์มากสุดคือ <b>'+escHtml(s.k)+'</b> (share rate '+dbFmt(s.sr*100,2)+'%) — แบบนี้ช่วยกระจาย reach ฟรี');}
+    if(hasSave&&big.length>1){const s=[...big].sort((x,y)=>y.svr-x.svr)[0];if(s.save)ins.push('🔖 คนเซฟมากสุดคือ <b>'+escHtml(s.k)+'</b> (save rate '+dbFmt(s.svr*100,2)+'%) — คอนเทนต์ที่มีประโยชน์ให้เก็บไว้ดู');}
+    if(b)ins.push((a.avgReach>=b.avgReach?'✅ ':'⚠️ ')+ML+' เฉลี่ยต่อโพสต์ '+(a.avgReach>=b.avgReach?'เพิ่มขึ้น':'ลดลง')+' '+dbFmt(Math.abs(a.avgReach/b.avgReach-1)*100,1)+'% จากเดือนก่อน ('+dbFmt(b.avgReach)+' → '+dbFmt(a.avgReach)+')');
+    if(!b)ins.push('ℹ️ ยังเทียบกับเดือนก่อนไม่ได้ — ไฟล์ Meta มีข้อมูล'+dbMonthLabel(PM)+'แค่ '+pPosts.length+' โพสต์ (ต้องมีอย่างน้อย 5) ลอง export ให้ครอบคลุม 2 เดือน');
+    if(isFinite(O.T.avgSec))ins.push('⏱️ คนดูวิดีโอเฉลี่ย '+dbFmt(O.T.avgSec,1)+' วินาที — 3 วินาทีแรกต้องดึงให้อยู่');
+    if(!hasSave)ins.push('ℹ️ ไฟล์นี้ไม่มี Saves — export จาก Instagram (Business Suite → Insights → Content → เลือกบัญชี IG) แล้วอัปโหลดเพิ่มได้ ข้อมูลจะรวมกัน');
+    h+='<ul class="dbx-ins" style="margin-top:10px">'+ins.map(x=>'<li><span>'+x+'</span></li>').join('')+'</ul>';
+    set('dbMAnalysis',h);
+  }else set('dbMAnalysis','<div class="db-empty">ยังไม่มีข้อมูล Meta ของ'+dbMonthLabel(M)+' — export จาก Meta Business Suite ช่วงเดือนนี้แล้วอัปโหลดในส่วน Organic</div>');
+}
+
+// ---------- Organic: อัปโหลดแบบสะสม (รวมกับของเดิม ตัดซ้ำ) ----------
+const DB_DROP_COLS=/percentage of|by country|by top audience|at interval|from shares|from followers|from recommendations|from boosted/i;
+function dbMergeOrganic(oldM,headers,rows){
+  const keep=headers.map((h,i)=>DB_DROP_COLS.test(h)?-1:i).filter(i=>i>=0);
+  headers=keep.map(i=>headers[i]);rows=rows.map(r=>keep.map(i=>r[i]));
+  if(!oldM||!oldM.headers||!oldM.rows.length)return {headers,rows,added:rows.length,replaced:0};
+  const H=[...oldM.headers];headers.forEach(h=>{if(!H.includes(h))H.push(h);});
+  const toU=(hs,r)=>{const o=H.map(()=> '');hs.forEach((h,i)=>{o[H.indexOf(h)]=r[i]==null?'':r[i];});return o;};
+  const N=H.map(dbNormH);
+  const kc=['post id','universal video id','video asset id','permalink','ลิงก์ถาวร','รหัสโพสต์'].map(k=>N.indexOf(k)).filter(i=>i>=0);
+  const ac=N.findIndex(h=>/page name|account name|account username|ชื่อเพจ|ชื่อบัญชี/.test(h)),tc=N.findIndex(h=>/publish time|เวลาที่เผยแพร่/.test(h)),dc=N.findIndex(h=>/^(description|title|คำอธิบาย)$/.test(h));
+  const key=r=>{for(const i of kc)if(String(r[i]||'').trim())return 'k:'+String(r[i]).trim();return 'f:'+(ac>=0?r[ac]:'')+'|'+(tc>=0?r[tc]:'')+'|'+(dc>=0?String(r[dc]).slice(0,40):'');};
+  const map=new Map();oldM.rows.forEach(r=>{const u=toU(oldM.headers,r);map.set(key(u),u);});
+  let added=0,replaced=0;
+  rows.forEach(r=>{const u=toU(headers,r);const k=key(u);if(map.has(k))replaced++;else added++;map.set(k,u);});
+  return {headers:H,rows:[...map.values()],added,replaced};
+}
+async function dbSyncMeta(){
+  const btn=document.getElementById('dbSyncMetaBtn');if(btn){btn.disabled=true;btn.textContent='⏳ กำลังดึง (1–2 นาที)...';}
+  try{
+    const r=await fetch(DRAFT_API_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'syncMeta'})});
+    const d=JSON.parse(await r.text());
+    if(!d||!d.ok)throw new Error(d&&d.error||'sync failed');
+    const j=await dbFetchJson(DRAFT_API_URL+'?action=meta&t='+Date.now());
+    if(j&&j.ok){dbState.meta.ads=j.ads||null;dbState.meta.organic=j.organic||null;}
+    renderDashboard();
+    showNoti('✅ ดึงจาก Meta แล้ว '+d.rows+' โพสต์','#27AE60');
+    if(d.log)console.log('[Meta sync]\n'+d.log.join('\n'));
+  }catch(e){showNoti('⚠️ ดึงไม่สำเร็จ: '+e.message,'#E67E22',6000);}
+  if(btn){btn.disabled=false;btn.textContent='🔄 ดึงจาก Meta ตอนนี้';}
+}
+async function dbClearOrganic(){
+  if(!dbState.meta.organic)return;
+  if(!confirm('ล้างข้อมูล Organic ทั้งหมดใน Sheet? (ต้องอัปโหลด CSV ใหม่)'))return;
+  const headers=dbState.meta.organic.headers;
+  dbState.meta.organic=null;renderDashboard();
+  try{await fetch(DRAFT_API_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'saveMeta',kind:'organic',filename:'',headers,rows:[]})});showNoti('🗑 ล้างข้อมูล Organic แล้ว','#E74C3C');}
+  catch(e){showNoti('⚠️ ล้างใน Sheet ไม่สำเร็จ','#E67E22');}
+}
+
+
+// นัดถ่ายหมอ — รวมคลิปที่นัดวัน/เวลาเดียวกัน + หมอคนเดียวกันเป็นนัดเดียว
+function dbParseShoot(v){if(!v)return null;const m=String(v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);if(m)return new Date(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0));const d=new Date(v);return isNaN(d)?null:d;}
+function dbShootHtml(rows){
+  const today=new Date();today.setHours(0,0,0,0);
+  const shotIdx=PL_STAGES.findIndex(s=>s.key==='shooting');
+  const notShot=r=>{const i=PL_STAGES.findIndex(s=>s.key===r.stage);return i>=0&&i<=shotIdx;};
+  const groups={};
+  rows.forEach(r=>{
+    const d=dbParseShoot(r.shootAt);if(!d||!notShot(r))return;
+    const day=new Date(d);day.setHours(0,0,0,0);const dd=Math.round((day-today)/864e5);
+    if(dd>14)return;
+    if(dd<0&&r.stage!=='storyboard')return;   // เลยนัดแล้วและติ๊กถ่ายทำแล้ว = ถ่ายเสร็จ
+    const k=d.getTime()+'|'+(r.shootDoc||'');
+    (groups[k]=groups[k]||{d,dd,doc:r.shootDoc||'',clips:[]}).clips.push(r);
+  });
+  const list=Object.values(groups).sort((a,b)=>a.d-b.d);
+  const noAppt=rows.filter(r=>r.stage==='storyboard'&&!r.shootAt).length;
+  const foot=noAppt?'<div class="db-hint" style="margin-top:8px">📝 ขั้นสตอรี่บอร์ดที่ยังไม่มีวันนัด '+noAppt+' คลิป</div>':'';
+  if(!list.length)return '<div class="db-empty">ยังไม่มีนัดถ่ายใน 14 วันข้างหน้า</div>'+foot;
+  return list.map(g=>{
+    const time=g.d.getHours()||g.d.getMinutes()?' '+g.d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.':'';
+    const when=g.d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short'})+time;
+    const tag=g.dd<0?'<span style="color:#F0483E">เลยนัด '+(-g.dd)+' วัน · ยังไม่ติ๊กถ่ายทำ</span>':g.dd===0?'<span style="color:#E67E22">วันนี้</span>':g.dd===1?'<span style="color:#E67E22">พรุ่งนี้</span>':'<span style="color:#8E44AD">อีก '+g.dd+' วัน</span>';
+    const clips=g.clips.map(r=>'#'+escHtml(r.id)+' '+escHtml(String(r.title||'').replace(/^\d+\s*/,''))).join(' · ');
+    return '<div class="it"><div class="av" style="background:'+(g.dd<0?'#FDECEC':'#F3E5F5')+'">'+(g.dd<0?'⚠️':'🎥')+'</div><div class="tx"><b title="'+clips+'">'+escHtml(g.doc||'ยังไม่ระบุหมอ')+' — '+g.clips.length+' คลิป</b><span>'+clips+'</span></div><div class="rk" style="font-size:11.5px;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap">'+when+'<small style="font-size:10.5px;font-weight:600">'+tag+'</small></div></div>';
+  }).join('')+foot;
+}
+
+// ================================================
+// นัดถ่ายหมอ บนปฏิทิน — ข้อมูลจากคอลัมน์ "วันนัดถ่าย" / "หมอที่ถ่าย" ในแท็บ Progress
+// แสดงทุกช่อง (เป็นตารางของทีม) · คลิปที่นัดเวลาเดียวกัน + หมอคนเดียวกัน = นัดเดียว
+// ================================================
+function parseShootDate(v){if(!v)return null;const m=String(v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/);if(m)return new Date(+m[3],+m[2]-1,+m[1],+(m[4]||0),+(m[5]||0));const d=new Date(v);return isNaN(d)?null:d;}
+function shootGroups(){
+  const items=typeof pipelineItems!=='undefined'&&Array.isArray(pipelineItems)?pipelineItems:[];
+  const shotIdx=PL_STAGES.findIndex(s=>s.key==='shooting');
+  const today=new Date();today.setHours(0,0,0,0);
+  const pad=n=>String(n).padStart(2,'0');
+  const g={};
+  items.forEach(it=>{
+    const d=parseShootDate(it.shootAt);if(!d)return;
+    const k=d.getTime()+'|'+(it.shootDoc||'');
+    if(!g[k]){const day=new Date(d);day.setHours(0,0,0,0);
+      g[k]={d,ds:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),dd:Math.round((day-today)/864e5),doc:it.shootDoc||'',clips:[]};}
+    g[k].clips.push(it);
+  });
+  return Object.values(g).map(x=>{
+    const idx=x.clips.map(c=>PL_STAGES.findIndex(s=>s.key===c.stage));
+    x.done=idx.every(i=>i>shotIdx);                     // ทุกคลิปเลยขั้นถ่ายทำแล้ว
+    x.late=x.dd<0&&x.clips.some(c=>c.stage==='storyboard'); // เลยนัดแต่ยังไม่ติ๊กถ่ายทำ
+    x.soon=!x.done&&x.dd>=0&&x.dd<=2;
+    x.time=x.d.getHours()||x.d.getMinutes()?pad(x.d.getHours())+':'+pad(x.d.getMinutes()):'';
+    return x;
+  }).sort((a,b)=>a.d-b.d);
+}
+function shootWhen(dd){return dd===0?'วันนี้':dd===1?'พรุ่งนี้':dd>1?'อีก '+dd+' วัน':'เลยมา '+(-dd)+' วัน';}
+function createShootChip(g){
+  const el=document.createElement('div');
+  el.className='cal-shoot'+(g.done?' done':g.late?' late':g.soon?' soon':'');
+  el.textContent='🎥 '+(g.time?g.time+' ':'')+(g.doc||'นัดถ่าย')+' · '+g.clips.length+' คลิป';
+  el.title='นัดถ่าย'+(g.doc?' '+g.doc:'')+(g.time?' '+g.time+' น.':'')+' ('+shootWhen(g.dd)+')\n'+g.clips.map(c=>c.title).join('\n');
+  el.addEventListener('click',e=>{e.stopPropagation();openShootInfo(g.d.getTime(),g.doc);});
+  return el;
+}
+function openShootInfo(t,doc){
+  const g=shootGroups().find(x=>x.d.getTime()===t&&x.doc===doc);if(!g)return;
+  let ov=document.getElementById('shootInfoOv');
+  if(!ov){ov=document.createElement('div');ov.id='shootInfoOv';ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;';ov.addEventListener('click',e=>{if(e.target===ov)ov.remove();});document.body.appendChild(ov);}
+  const when=g.d.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long'})+(g.time?' · '+g.time+' น.':'');
+  const stageOf=k=>PL_STAGES.find(s=>s.key===k)||PL_STAGES[0];
+  const tag=g.done?'ถ่ายเสร็จแล้ว':g.late?'⚠️ เลยนัดแล้ว ยังไม่ติ๊กถ่ายทำ':shootWhen(g.dd);
+  ov.innerHTML='<div style="background:white;border-radius:16px;max-width:420px;width:100%;padding:20px 22px;font-family:Sarabun,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,0.25);">'
+    +'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div style="font-size:17px;font-weight:800;color:#6C3483">🎥 นัดถ่าย '+escHtml(g.doc||'(ยังไม่ระบุหมอ)')+'</div>'
+    +'<div style="font-size:13px;color:#555;margin-top:2px">'+escHtml(when)+' · <b style="color:'+(g.late?'#C0392B':g.soon?'#D35400':'#8E44AD')+'">'+escHtml(tag)+'</b></div></div>'
+    +'<button onclick="document.getElementById(\'shootInfoOv\').remove()" style="border:none;background:none;font-size:22px;cursor:pointer;color:#999">×</button></div>'
+    +'<div style="margin-top:14px;display:flex;flex-direction:column;gap:6px">'+g.clips.map(c=>{const s=stageOf(c.stage);
+      return '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid #EEE;border-radius:10px;font-size:13px"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+escHtml(c.title)+'</span><span style="flex-shrink:0;background:'+s.bg+';color:'+s.color+';border-radius:12px;padding:2px 9px;font-size:11px;font-weight:700">'+s.icon+' '+s.label+'</span></div>';}).join('')+'</div>'
+    +'<div style="margin-top:14px;text-align:right"><button onclick="document.getElementById(\'shootInfoOv\').remove();openPipelinePage()" style="border:none;background:#8E44AD;color:white;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;cursor:pointer">เปิดหน้า Process เพื่อแก้นัด</button></div></div>';
+}
+// แถบเตือนเหนือปฏิทิน: นัด 7 วันข้างหน้า + นัดที่เลยแล้วแต่ยังไม่ติ๊กถ่ายทำ
+function renderShootAlert(){
+  const box=document.getElementById('shootAlert');if(!box)return;
+  const list=shootGroups().filter(g=>!g.done&&(g.late||(g.dd>=0&&g.dd<=7)));
+  box.innerHTML=list.length?'<span class="fest-alert-title">🎥 นัดถ่ายหมอที่ใกล้มาถึง</span>'+list.map(g=>
+    '<div class="fest-chip shoot-chip'+(g.late?' late':g.soon?' soon':'')+'" onclick="openShootInfo('+g.d.getTime()+',\''+escHtml(g.doc).replace(/'/g,"\\'")+'\')" title="คลิกดูคลิปที่จะถ่าย">'
+    +'<b>'+escHtml(g.doc||'นัดถ่าย')+'</b><span>'+(g.late?'⚠️ ':'')+shootWhen(g.dd)+' ('+g.d.getDate()+' '+FEST_TH_MON[g.d.getMonth()]+(g.time?' '+g.time:'')+')</span>'
+    +'<span class="fc-count" style="background:'+(g.late?'var(--red)':g.soon?'#E67E22':'#8E44AD')+'">'+g.clips.length+' คลิป</span></div>').join(''):'';
+}
+// กลับมาที่แท็บ → ดึงวันนัดล่าสุดจาก Sheet
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&typeof loadPipelineItems==='function')loadPipelineItems();});
 // ===== GLOBAL SEARCH =====
 // ================================================
 // GLOBAL SEARCH — Ctrl+K spotlight search
@@ -6738,6 +7085,14 @@ document.getElementById('ideasModal').addEventListener('click', function(e){ if(
 .fest-chip:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(230,126,34,0.2);}
 .fest-chip b{font-weight:700;}
 .fest-chip .fc-count{border-radius:10px;padding:0 7px;font-size:11px;font-weight:700;background:var(--green);color:white;}
+.shoot-chip{border-color:#D7BDE2;background:#F5EEF8;color:#6C3483;}
+.shoot-chip.soon{border-color:#F5B041;background:#FEF5E7;color:#9C640C;}
+.shoot-chip.late{border-color:#F1948A;background:#FDEDEC;color:#922B21;}
+.cal-shoot{display:flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;border-radius:5px;padding:2px 5px;margin-bottom:3px;cursor:pointer;background:#F3E5F5;color:#8E44AD;border:1px solid #D7BDE2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cal-shoot.soon{background:#FFF3E0;color:#D35400;border-color:#F5B041;animation:shootPulse 1.6s ease-in-out infinite;}
+.cal-shoot.late{background:#FDECEC;color:#C0392B;border-color:#F1948A;}
+.cal-shoot.done{background:#F4F6F7;color:#95A5A6;border-color:#E5E8E8;}
+@keyframes shootPulse{0%,100%{box-shadow:0 0 0 0 rgba(230,126,34,0.35);}50%{box-shadow:0 0 0 3px rgba(230,126,34,0.12);}}
 .fest-chip.urgent{border-color:#F1948A;background:#FDEDEC;color:#922B21;}
 .fest-chip .fc-count.zero{background:var(--red);}
 .fest-alert-title{font-size:12px;font-weight:700;color:var(--gray-dark);align-self:center;margin-right:2px;}
